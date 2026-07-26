@@ -1,0 +1,4 @@
+# O script de extração usa apenas a biblioteca padrão do Python (3.11+).
+# As dependências abaixo servem só para a camada Streamlit.
+streamlit>=1.36
+pandas>=2.2

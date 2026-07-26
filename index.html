@@ -1,0 +1,3994 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imigração Portugal 2024 - Painel Analítico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-card-hover: #1c2128;
+            --bg-highlight: #21262d;
+            --border: rgba(240,246,252,0.1);
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+            --green: #3fb950;
+            --green-muted: rgba(63,185,80,0.15);
+            --red: #f85149;
+            --red-muted: rgba(248,81,73,0.15);
+            --blue: #58a6ff;
+            --blue-muted: rgba(88,166,255,0.15);
+            --purple: #a371f7;
+            --purple-muted: rgba(163,113,247,0.15);
+            --orange: #d29922;
+            --orange-muted: rgba(210,153,34,0.15);
+            --cyan: #39c5cf;
+            --cyan-muted: rgba(57,197,207,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-size: 16px; /* Maior para ecrãs grandes */
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        /* Touch-friendly: áreas mínimas de 48px */
+        button, a, .clickable {
+            min-height: 48px;
+            min-width: 48px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .logo-accent {
+            color: var(--green);
+        }
+
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav a:hover {
+            color: var(--text-primary);
+            background: var(--bg-highlight);
+        }
+
+        .nav a:active {
+            transform: scale(0.97);
+            background: var(--cyan-muted);
+        }
+
+        .nav a.active {
+            color: var(--text-primary);
+            background: var(--bg-highlight);
+        }
+
+        .nav a.nav-radar {
+            display: flex;
+            align-items: center;
+            background: var(--cyan-muted);
+            color: var(--cyan);
+            border: 1px solid rgba(57,197,207,0.3);
+        }
+
+        .nav a.nav-radar:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+        }
+
+        .nav a.nav-news {
+            display: flex;
+            align-items: center;
+            background: var(--orange-muted);
+            color: var(--orange);
+            border: 1px solid rgba(210,153,34,0.3);
+        }
+
+        .nav a.nav-news:hover {
+            background: var(--orange);
+            color: var(--bg-dark);
+        }
+
+        .header-badge {
+            background: var(--green-muted);
+            color: var(--green);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .fullscreen-btn {
+            background: var(--bg-highlight);
+            border: 2px solid var(--border);
+            color: var(--text-secondary);
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .fullscreen-btn:hover {
+            background: var(--cyan-muted);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .fullscreen-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Fullscreen mode styles */
+        :fullscreen {
+            background: var(--bg-dark);
+        }
+
+        :fullscreen .header {
+            padding: 1.5rem 3rem;
+        }
+
+        :fullscreen .main {
+            max-width: 1800px;
+            padding: 2rem 3rem;
+        }
+
+        :fullscreen .radar-svg {
+            max-width: 700px;
+        }
+
+        :fullscreen .radar-year-display {
+            font-size: 5rem;
+        }
+
+        :fullscreen .timeline-point {
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            min-width: 80px;
+            min-height: 56px;
+        }
+
+        :fullscreen .summary-value {
+            font-size: 2.25rem;
+        }
+
+        :fullscreen .dimensions-box {
+            padding: 2rem;
+        }
+
+        :fullscreen .dimension-name {
+            font-size: 1.1rem;
+        }
+
+        :fullscreen .dimension-desc {
+            font-size: 0.95rem;
+        }
+
+        /* Fullscreen indicator */
+        .fullscreen-indicator {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: var(--cyan);
+            padding: 1.5rem 2.5rem;
+            border-radius: 16px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            z-index: 9999;
+            animation: fadeOut 2s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fadeOut {
+            0%, 70% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Main */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Hero Stats */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-stat {
+            background: var(--bg-card);
+            padding: 1.25rem 1.5rem;
+            position: relative;
+        }
+
+        .hero-stat-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat-label svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+
+        .hero-stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-stat-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+            font-size: 0.8rem;
+        }
+
+        .hero-stat-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-weight: 500;
+        }
+
+        .hero-stat-change.up { color: var(--green); }
+        .hero-stat-change.down { color: var(--red); }
+
+        .hero-stat-desc {
+            color: var(--text-muted);
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .section-title svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+        }
+
+        .section-link {
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .section-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 1200px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .hero-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            .hero-stats { grid-template-columns: 1fr; }
+        }
+
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .card-badge.blue { background: var(--blue-muted); color: var(--blue); }
+        .card-badge.green { background: var(--green-muted); color: var(--green); }
+        .card-badge.orange { background: var(--orange-muted); color: var(--orange); }
+        .card-badge.purple { background: var(--purple-muted); color: var(--purple); }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        /* KPI Card */
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            transition: border-color 0.15s;
+        }
+
+        .kpi-card:hover {
+            border-color: rgba(240,246,252,0.2);
+        }
+
+        /* ── KPI Tooltip ── */
+        .kpi-card { position: relative; }
+        .kpi-info-btn {
+            position: absolute;
+            top: 10px; right: 10px;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            background: rgba(88,166,255,0.15);
+            border: 1px solid rgba(88,166,255,0.3);
+            color: var(--blue);
+            font-size: 0.65rem;
+            font-weight: 700;
+            line-height: 16px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+        .kpi-info-btn:hover { background: rgba(88,166,255,0.3); }
+        .kpi-tooltip {
+            display: none;
+            position: absolute;
+            bottom: calc(100% + 8px); top: auto; right: 0;
+            width: 260px;
+            background: #1c2128;
+            border: 1px solid rgba(88,166,255,0.35);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            z-index: 100;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        .kpi-tooltip strong { color: var(--text-primary); }
+        .kpi-info-btn:focus + .kpi-tooltip,
+        .kpi-info-btn.active + .kpi-tooltip { display: block; }
+        @media (max-width: 768px) {
+            .kpi-tooltip { right: auto; left: 0; }
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .kpi-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .kpi-icon.blue { background: var(--blue-muted); }
+        .kpi-icon.green { background: var(--green-muted); }
+        .kpi-icon.orange { background: var(--orange-muted); }
+        .kpi-icon.purple { background: var(--purple-muted); }
+        .kpi-icon.red { background: var(--red-muted); }
+        .kpi-icon.cyan { background: var(--cyan-muted); }
+
+        .kpi-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-footer {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .kpi-change {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-weight: 500;
+        }
+
+        .kpi-change.up { color: var(--green); }
+        .kpi-change.down { color: var(--red); }
+        .kpi-change.neutral { color: var(--text-muted); }
+
+        .kpi-context {
+            color: var(--text-muted);
+        }
+
+        /* Mini Sparkline */
+        .sparkline {
+            height: 32px;
+            margin-top: 0.75rem;
+        }
+
+        .sparkline svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-top: 0.75rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-highlight);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.6s ease-out;
+        }
+
+        .progress-fill.blue { background: var(--blue); }
+        .progress-fill.green { background: var(--green); }
+        .progress-fill.orange { background: var(--orange); }
+        .progress-fill.purple { background: var(--purple); }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.35rem;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* Horizontal Bar Chart */
+        .h-bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .h-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .h-bar-rank {
+            width: 20px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .h-bar-flag {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .h-bar-name {
+            width: 100px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .h-bar-container {
+            flex: 1;
+            height: 24px;
+            background: var(--bg-highlight);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .h-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding-left: 0.5rem;
+            transition: width 0.8s ease-out;
+        }
+
+        .h-bar-value {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .h-bar-pct {
+            width: 50px;
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Area Chart */
+        .area-chart {
+            position: relative;
+            height: 180px;
+            padding-top: 1rem;
+        }
+
+        .area-chart svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-axis {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* Gauge */
+        .gauge-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .gauge {
+            width: 120px;
+            height: 60px;
+            position: relative;
+        }
+
+        .gauge svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .gauge-value {
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .gauge-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .gauge-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Region Stats */
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+
+        .region-card {
+            background: var(--bg-highlight);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .region-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .region-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .region-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .region-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+        }
+
+        .region-stat-label {
+            color: var(--text-muted);
+        }
+
+        .region-stat-value {
+            font-weight: 500;
+        }
+
+        /* Gender Chart */
+        .gender-comparison {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+
+        .gender-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gender-bar-visual {
+            width: 60px;
+            height: 120px;
+            background: var(--bg-highlight);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .gender-bar-fill {
+            width: 100%;
+            border-radius: 0 0 6px 6px;
+            transition: height 0.6s ease-out;
+        }
+
+        .gender-bar-fill.male { background: var(--blue); }
+        .gender-bar-fill.female { background: var(--purple); }
+
+        .gender-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .gender-value {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-highlight);
+        }
+
+        .data-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:hover td {
+            background: var(--bg-highlight);
+        }
+
+        .data-table .num {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.8rem;
+        }
+
+        /* Timeline Comparison */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0.5rem;
+        }
+
+        .timeline-item {
+            text-align: center;
+        }
+
+        .timeline-bar-container {
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-bar {
+            width: 100%;
+            max-width: 40px;
+            border-radius: 4px 4px 0 0;
+            transition: height 0.6s ease-out;
+        }
+
+        .timeline-bar.primary { background: var(--blue); }
+        .timeline-bar.secondary { background: var(--green); }
+
+        .timeline-year {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-value {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Insight Box */
+        .insight-box {
+            background: var(--blue-muted);
+            border: 1px solid rgba(88,166,255,0.2);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .insight-icon {
+            color: var(--blue);
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .insight-content {
+            flex: 1;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .insight-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: var(--orange-muted);
+            border: 1px solid rgba(210,153,34,0.2);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .warning-icon {
+            color: var(--orange);
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        /* Donut Chart */
+        .donut-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+
+        .donut-chart {
+            width: 140px;
+            height: 140px;
+            position: relative;
+        }
+
+        .donut-chart svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .donut-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .donut-center-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .donut-center-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .donut-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .donut-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .donut-legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .donut-legend-value {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-left: auto;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* News Section - Preview Card */
+        .news-card {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .news-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-2px);
+        }
+
+        .news-preview {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .news-preview-icon {
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .news-preview-content {
+            flex: 1;
+        }
+
+        .news-preview-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-preview-content p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .news-preview-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .news-tag {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            background: var(--bg-highlight);
+            border-radius: 4px;
+            color: var(--text-muted);
+        }
+
+        .news-preview-action {
+            flex-shrink: 0;
+        }
+
+        .news-open-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            background: var(--orange-muted);
+            border-radius: 8px;
+            color: var(--orange);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .news-card:hover .news-open-btn {
+            background: var(--orange);
+            color: var(--bg-dark);
+        }
+
+        .news-note {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-highlight);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--orange);
+        }
+
+        @media (max-width: 768px) {
+            .news-preview {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .news-preview-tags {
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .animate-delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .animate-delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .animate-delay-3 { animation-delay: 0.3s; opacity: 0; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Imigração<span class="logo-accent">PT</span></span>
+            </div>
+            <nav class="nav">
+                <a href="#overview" class="active">Visão Geral</a>
+                <a href="#flow">Fluxos</a>
+                <a href="#origins">Origens</a>
+                <a href="#asylum">Asilo</a>
+                <a href="#geografia">Geografia</a>
+                <a href="#protecao-temporaria">Prot. Temp.</a>
+                <a href="#radar-chart" class="nav-radar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right: 6px;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                        <line x1="12" y1="2" x2="12" y2="6"></line>
+                    </svg>
+                    Radar
+                </a>
+                <a href="#" onclick="openNewsModal(); return false;" class="nav-news">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right: 6px;">
+                        <path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path>
+                    </svg>
+                    Notícias
+                </a>
+            </nav>
+            <div class="header-actions">
+                <span class="header-badge">Dados 2024</span>
+                <button class="fullscreen-btn" onclick="toggleFullscreen()" title="Ecrã Completo">
+                    <svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                    </svg>
+                    <svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="display:none;">
+                        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Hero Stats -->
+        <div class="hero-stats animate">
+            <div class="hero-stat">
+                <div class="hero-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    Residentes Estrangeiros
+                </div>
+                <div class="hero-stat-value">1,54 milhões</div>
+                <div class="hero-stat-meta">
+                    <span class="hero-stat-change up">↑ 18,3%</span>
+                    <span class="hero-stat-desc">14,4% da população total</span>
+                </div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Títulos Válidos
+                </div>
+                <div class="hero-stat-value">1,10 milhões</div>
+                <div class="hero-stat-meta">
+                    <span class="hero-stat-change up">↑ 5%</span>
+                    <span class="hero-stat-desc">71% regularização</span>
+                </div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    Novos Títulos 2024
+                </div>
+                <div class="hero-stat-value">218 mil</div>
+                <div class="hero-stat-meta">
+                    <span class="hero-stat-change down">↓ 34%</span>
+                    <span class="hero-stat-desc">vs 329 mil em 2023</span>
+                </div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    Nacionalidades
+                </div>
+                <div class="hero-stat-value">197</div>
+                <div class="hero-stat-meta">
+                    <span class="hero-stat-change neutral">—</span>
+                    <span class="hero-stat-desc">69 com >1000 pessoas</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Insights -->
+        <section class="section animate animate-delay-1">
+            <div class="insight-box" style="margin-bottom: 1rem;">
+                <span class="insight-icon">💡</span>
+                <div class="insight-content">
+                    <div class="insight-title">Crescimento Estrutural</div>
+                    <div class="insight-text">A população estrangeira em Portugal cresceu 266% desde 2017, passando de 422 mil para 1,54 milhões. Em 2024 o crescimento foi de <strong>+18,3%</strong> face ao valor revisto de 2023 (1,305 milhões). <em>Nota: O Relatório AIMA 2024 procedeu a uma correção estatística do stock de 2023, revendo-o de 1,045 milhões para 1,305 milhões.</em></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Grid -->
+        <section id="overview" class="section animate animate-delay-2">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    Indicadores de Desempenho
+                </h2>
+            </div>
+            <div class="grid-4">
+                <div class="kpi-card">
+                    <button class="kpi-info-btn" aria-label="Mais informação" onclick="this.classList.toggle('active')">ℹ</button>
+                    <div class="kpi-tooltip"><strong>Taxa de Absorção — 19,9%</strong><br>Em 2024, por cada 100 estrangeiros residentes, foram emitidos cerca de 20 novos títulos de residência, uma queda acentuada face a 2023 que reflete o fim do efeito pontual da conversão massiva de processos CPLP.</div>
+                    <div class="kpi-label">
+                        <span class="kpi-icon blue">📈</span>
+                        Taxa de Absorção
+                    </div>
+                    <div class="kpi-value">19,9%</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change down">↓ 11.6pp</span>
+                        <span class="kpi-context">vs 31,5% em 2023</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill blue" style="width: 63%;"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>Novos títulos / Stock</span>
+                            <span>máx 31,5%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <button class="kpi-info-btn" aria-label="Mais informação" onclick="this.classList.toggle('active')">ℹ</button>
+                    <div class="kpi-tooltip"><strong>Taxa de Regularização — 71,0%</strong><br>71% dos estrangeiros residentes já têm a sua situação regularizada com título válido, mantendo-se estável, mas com ainda 29% por regularizar até atingir o objetivo de cobertura total.</div>
+                    <div class="kpi-label">
+                        <span class="kpi-icon green">✅</span>
+                        Taxa de Regularização
+                    </div>
+                    <div class="kpi-value">71,0%</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change up">↑ estável</span>
+                        <span class="kpi-context">Títulos / Estrangeiros</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill green" style="width: 71%;"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>29% por regularizar</span>
+                            <span>objetivo 100%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <button class="kpi-info-btn" aria-label="Mais informação" onclick="this.classList.toggle('active')">ℹ</button>
+                    <div class="kpi-tooltip"><strong>Processamento DUC/RAR — 21,2 mil</strong><br>O número de pagamentos de taxas e renovações de autorização de residência processados cresceu 886% face às 2,2 mil operações de 2023, refletindo o esforço extraordinário da Estrutura de Missão na resolução do passivo acumulado.</div>
+                    <div class="kpi-label">
+                        <span class="kpi-icon orange">⏱️</span>
+                        Processamento DUC/RAR
+                    </div>
+                    <div class="kpi-value">21,2 mil</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change up">↑ 886%</span>
+                        <span class="kpi-context">vs 2,2 mil em 2023</span>
+                    </div>
+                    <div class="sparkline">
+                        <svg viewBox="0 0 200 32" preserveAspectRatio="none">
+                            <path d="M0,28 L16,29 L33,29 L50,27 L66,28 L83,27 L100,26 L116,18 L133,10 L150,4 L166,0 L183,6" fill="none" stroke="var(--orange)" stroke-width="2"/>
+                            <path d="M0,28 L16,29 L33,29 L50,27 L66,28 L83,27 L100,26 L116,18 L133,10 L150,4 L166,0 L183,6 L183,32 L0,32 Z" fill="var(--orange-muted)"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <button class="kpi-info-btn" aria-label="Mais informação" onclick="this.classList.toggle('active')">ℹ</button>
+                    <div class="kpi-tooltip"><strong>Índice de Concentração HHI — 1 197</strong><br>A distribuição das autorizações de residência por nacionalidade é moderadamente concentrada — as 5 principais nacionalidades representam 53% do total e as 10 primeiras 69% — ficando abaixo do limiar de 2 500 que sinalizaria uma concentração preocupante.</div>
+                    <div class="kpi-label">
+                        <span class="kpi-icon purple">🎯</span>
+                        Índice Concentração (HHI)
+                    </div>
+                    <div class="kpi-value">1 197</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change neutral">moderado</span>
+                        <span class="kpi-context">&lt;2500 = diversificado</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill purple" style="width: 48%;"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>Top 5 = 53%</span>
+                            <span>Top 10 = 69%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flow Section -->
+        <section id="flow" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    Evolução Temporal
+                </h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Stock de Residentes Estrangeiros</span>
+                        <span class="card-badge blue">2017-2024</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="font-size:0.72rem;color:var(--orange);margin-bottom:0.5rem;">* Valores revistos pelo AIMA 2024 (correção estatística)</div>
+                        <div class="timeline-grid">
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">417 mil</div>
+                                    <div class="timeline-bar primary" style="height: 38%;"></div>
+                                </div>
+                                <div class="timeline-year">2017</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">477 mil</div>
+                                    <div class="timeline-bar primary" style="height: 43%;"></div>
+                                </div>
+                                <div class="timeline-year">2018</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">589 mil</div>
+                                    <div class="timeline-bar primary" style="height: 54%;"></div>
+                                </div>
+                                <div class="timeline-year">2019</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">662 mil</div>
+                                    <div class="timeline-bar primary" style="height: 60%;"></div>
+                                </div>
+                                <div class="timeline-year">2020</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">699 mil</div>
+                                    <div class="timeline-bar primary" style="height: 64%;"></div>
+                                </div>
+                                <div class="timeline-year">2021</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">993 mil <small style="font-size:0.6em;color:var(--orange)">*rev.</small></div>
+                                    <div class="timeline-bar primary" style="height: 64%;"></div>
+                                </div>
+                                <div class="timeline-year">2022</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">1,30 milhões <small style="font-size:0.6em;color:var(--orange)">*rev.</small></div>
+                                    <div class="timeline-bar primary" style="height: 84%;"></div>
+                                </div>
+                                <div class="timeline-year">2023</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">1,10 milhões</div>
+                                    <div class="timeline-bar primary" style="height: 100%;"></div>
+                                </div>
+                                <div class="timeline-year">2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Concessões de Títulos (Fluxo)</span>
+                        <span class="card-badge green">Novos títulos/ano</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline-grid">
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">61 mil</div>
+                                    <div class="timeline-bar secondary" style="height: 19%;"></div>
+                                </div>
+                                <div class="timeline-year">2017</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">93 mil</div>
+                                    <div class="timeline-bar secondary" style="height: 28%;"></div>
+                                </div>
+                                <div class="timeline-year">2018</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">129 mil</div>
+                                    <div class="timeline-bar secondary" style="height: 39%;"></div>
+                                </div>
+                                <div class="timeline-year">2019</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">118 mil</div>
+                                    <div class="timeline-bar secondary" style="height: 36%;"></div>
+                                </div>
+                                <div class="timeline-year">2020</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">111 mil</div>
+                                    <div class="timeline-bar secondary" style="height: 34%;"></div>
+                                </div>
+                                <div class="timeline-year">2021</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">143 mil</div>
+                                    <div class="timeline-bar secondary" style="height: 43%;"></div>
+                                </div>
+                                <div class="timeline-year">2022</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">329 mil</div>
+                                    <div class="timeline-bar secondary" style="height: 100%;"></div>
+                                </div>
+                                <div class="timeline-year">2023</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-bar-container">
+                                    <div class="timeline-value">218 mil</div>
+                                    <div class="timeline-bar secondary" style="height: 66%;"></div>
+                                </div>
+                                <div class="timeline-year">2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Origins Section -->
+        <section id="origins" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    Análise por Origem
+                </h2>
+            </div>
+            
+            <div class="grid-2">
+                <!-- Top Countries -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Top 10 Comunidades Estrangeiras</span>
+                        <span class="card-badge blue">População residente</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="h-bar-chart">
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">1</span>
+                                <span class="h-bar-flag">🇧🇷</span>
+                                <span class="h-bar-name">Brasil</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 100%; background: var(--blue);"><span class="h-bar-value">484 596</span></div>
+                                </div>
+                                <span class="h-bar-pct">31,4%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">2</span>
+                                <span class="h-bar-flag">🇮🇳</span>
+                                <span class="h-bar-name">Índia</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 20.4%; background: var(--orange);"><span class="h-bar-value">98 616</span></div>
+                                </div>
+                                <span class="h-bar-pct">6,4%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">3</span>
+                                <span class="h-bar-flag">🇦🇴</span>
+                                <span class="h-bar-name">Angola</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 19.1%; background: var(--green);"><span class="h-bar-value">92 348</span></div>
+                                </div>
+                                <span class="h-bar-pct">6,0%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">4</span>
+                                <span class="h-bar-flag">🇺🇦</span>
+                                <span class="h-bar-name">Ucrânia</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 16.4%; background: var(--purple);"><span class="h-bar-value">79 232</span></div>
+                                </div>
+                                <span class="h-bar-pct">5,1%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">5</span>
+                                <span class="h-bar-flag">🇨🇻</span>
+                                <span class="h-bar-name">Cabo Verde</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 13.5%; background: var(--green);"><span class="h-bar-value">65 507</span></div>
+                                </div>
+                                <span class="h-bar-pct">4,2%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">6</span>
+                                <span class="h-bar-flag">🇳🇵</span>
+                                <span class="h-bar-name">Nepal</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 12.0%; background: var(--orange);"><span class="h-bar-value">58 086</span></div>
+                                </div>
+                                <span class="h-bar-pct">3,8%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">7</span>
+                                <span class="h-bar-flag">🇧🇩</span>
+                                <span class="h-bar-name">Bangladesh</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 11.4%; background: var(--orange);"><span class="h-bar-value">55 199</span></div>
+                                </div>
+                                <span class="h-bar-pct">3,6%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">8</span>
+                                <span class="h-bar-flag">🇬🇧</span>
+                                <span class="h-bar-name">Reino Unido</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 10.0%; background: var(--cyan);"><span class="h-bar-value">48 238</span></div>
+                                </div>
+                                <span class="h-bar-pct">3,1%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">9</span>
+                                <span class="h-bar-flag">🇬🇼</span>
+                                <span class="h-bar-name">Guiné-Bissau</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 9.8%; background: var(--green);"><span class="h-bar-value">47 252</span></div>
+                                </div>
+                                <span class="h-bar-pct">3,1%</span>
+                            </div>
+                            <div class="h-bar-item">
+                                <span class="h-bar-rank">10</span>
+                                <span class="h-bar-flag">🇵🇰</span>
+                                <span class="h-bar-name">Paquistão</span>
+                                <div class="h-bar-container">
+                                    <div class="h-bar-fill" style="width: 8.6%; background: var(--orange);"><span class="h-bar-value">41 508</span></div>
+                                </div>
+                                <span class="h-bar-pct">2,7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regions -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Distribuição por Região de Origem</span>
+                        <span class="card-badge purple">Agrupamentos</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="donut-container">
+                            <div class="donut-chart">
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--green)" stroke-width="3.8" stroke-dasharray="48.3 51.7" stroke-dashoffset="0"/>
+                                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--orange)" stroke-width="3.8" stroke-dasharray="16.5 83.5" stroke-dashoffset="-48.3"/>
+                                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--cyan)" stroke-width="3.8" stroke-dasharray="12.1 87.9" stroke-dashoffset="-64.8"/>
+                                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--purple)" stroke-width="3.8" stroke-dasharray="8.4 91.6" stroke-dashoffset="-76.9"/>
+                                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--text-muted)" stroke-width="3.8" stroke-dasharray="14.7 85.3" stroke-dashoffset="-85.3"/>
+                                </svg>
+                                <div class="donut-center">
+                                    <div class="donut-center-value">1,54 milhões</div>
+                                    <div class="donut-center-label">Total</div>
+                                </div>
+                            </div>
+                            <div class="donut-legend">
+                                <div class="donut-legend-item">
+                                    <div class="donut-legend-color" style="background: var(--green);"></div>
+                                    <span>CPLP</span>
+                                    <span class="donut-legend-value">48,3% (745 mil)</span>
+                                </div>
+                                <div class="donut-legend-item">
+                                    <div class="donut-legend-color" style="background: var(--orange);"></div>
+                                    <span>Ásia do Sul</span>
+                                    <span class="donut-legend-value">16,5% (254 mil)</span>
+                                </div>
+                                <div class="donut-legend-item">
+                                    <div class="donut-legend-color" style="background: var(--cyan);"></div>
+                                    <span>Europa Ocidental</span>
+                                    <span class="donut-legend-value">12,1% (187 mil)</span>
+                                </div>
+                                <div class="donut-legend-item">
+                                    <div class="donut-legend-color" style="background: var(--purple);"></div>
+                                    <span>Europa de Leste</span>
+                                    <span class="donut-legend-value">8,4% (130 mil)</span>
+                                </div>
+                                <div class="donut-legend-item">
+                                    <div class="donut-legend-color" style="background: var(--text-muted);"></div>
+                                    <span>Outras</span>
+                                    <span class="donut-legend-value">14,7% (227 mil)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="region-grid" style="margin-top: 1rem;">
+                            <div class="region-card">
+                                <div class="region-name"><div class="region-dot" style="background: var(--green);"></div>CPLP</div>
+                                <div class="region-stats">
+                                    <div class="region-stat"><span class="region-stat-label">Rácio M/F</span><span class="region-stat-value">0,99</span></div>
+                                    <div class="region-stat"><span class="region-stat-label">Taxa Reg.</span><span class="region-stat-value">15,6%</span></div>
+                                </div>
+                            </div>
+                            <div class="region-card">
+                                <div class="region-name"><div class="region-dot" style="background: var(--orange);"></div>Ásia Sul</div>
+                                <div class="region-stats">
+                                    <div class="region-stat"><span class="region-stat-label">Rácio M/F</span><span class="region-stat-value" style="color: var(--red);">4,20</span></div>
+                                    <div class="region-stat"><span class="region-stat-label">Taxa Reg.</span><span class="region-stat-value">14,0%</span></div>
+                                </div>
+                            </div>
+                            <div class="region-card">
+                                <div class="region-name"><div class="region-dot" style="background: var(--purple);"></div>Europa Leste</div>
+                                <div class="region-stats">
+                                    <div class="region-stat"><span class="region-stat-label">Rácio M/F</span><span class="region-stat-value">0,75</span></div>
+                                    <div class="region-stat"><span class="region-stat-label">Taxa Reg.</span><span class="region-stat-value">7,8%</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gender Analysis -->
+            <div class="grid-2" style="margin-top: 1rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Desequilíbrio de Género por Origem</span>
+                        <span class="card-badge orange">Rácio Homens/Mulheres</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="warning-box" style="margin-bottom: 1rem;">
+                            <span class="warning-icon">⚠️</span>
+                            <div class="insight-content">
+                                <div class="insight-title">Padrão significativo</div>
+                                <div class="insight-text">Comunidades da Ásia do Sul e Norte de África apresentam forte desequilíbrio de género (até 14 homens por mulher), indicando migração predominantemente laboral masculina.</div>
+                            </div>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>País</th>
+                                    <th>População</th>
+                                    <th>Rácio M/F</th>
+                                    <th>Padrão</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>🇬🇲 Gâmbia</td>
+                                    <td class="num">1 799</td>
+                                    <td class="num" style="color: var(--red);">14,6</td>
+                                    <td><span class="card-badge" style="background: var(--red-muted); color: var(--red);">Muito masculino</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🇩🇿 Argélia</td>
+                                    <td class="num">13 829</td>
+                                    <td class="num" style="color: var(--red);">9,2</td>
+                                    <td><span class="card-badge" style="background: var(--red-muted); color: var(--red);">Muito masculino</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🇧🇩 Bangladesh</td>
+                                    <td class="num">55 199</td>
+                                    <td class="num" style="color: var(--orange);">6,8</td>
+                                    <td><span class="card-badge" style="background: var(--orange-muted); color: var(--orange);">Masculino</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🇮🇳 Índia</td>
+                                    <td class="num">98 616</td>
+                                    <td class="num" style="color: var(--orange);">5,3</td>
+                                    <td><span class="card-badge" style="background: var(--orange-muted); color: var(--orange);">Masculino</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🇧🇷 Brasil</td>
+                                    <td class="num">484 596</td>
+                                    <td class="num">0,96</td>
+                                    <td><span class="card-badge" style="background: var(--green-muted); color: var(--green);">Equilibrado</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🇺🇦 Ucrânia</td>
+                                    <td class="num">79 232</td>
+                                    <td class="num" style="color: var(--purple);">0,65</td>
+                                    <td><span class="card-badge" style="background: var(--purple-muted); color: var(--purple);">Feminino</span></td>
+                                </tr>
+                                <tr>
+                                    <td>🇵🇭 Filipinas</td>
+                                    <td class="num">2 193</td>
+                                    <td class="num" style="color: var(--purple);">0,37</td>
+                                    <td><span class="card-badge" style="background: var(--purple-muted); color: var(--purple);">Muito feminino</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Taxa de Regularização por País</span>
+                        <span class="card-badge green">Novos títulos / População</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="insight-box" style="margin-bottom: 1rem;">
+                            <span class="insight-icon">📊</span>
+                            <div class="insight-content">
+                                <div class="insight-title">O que significa?</div>
+                                <div class="insight-text">Taxa alta indica comunidade em processo ativo de regularização. Taxa baixa sugere população já estabilizada ou com dificuldades no processo.</div>
+                            </div>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>País</th>
+                                    <th>População</th>
+                                    <th>Novos Títulos</th>
+                                    <th>Taxa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="background: var(--green-muted);">
+                                    <td>🇦🇴 Angola</td>
+                                    <td class="num">92 348</td>
+                                    <td class="num">33 826</td>
+                                    <td class="num" style="color: var(--green); font-weight: 600;">36,6%</td>
+                                </tr>
+                                <tr>
+                                    <td>🇲🇿 Moçambique</td>
+                                    <td class="num">13 704</td>
+                                    <td class="num">4 673</td>
+                                    <td class="num" style="color: var(--green);">34,1%</td>
+                                </tr>
+                                <tr>
+                                    <td>🇷🇺 Rússia</td>
+                                    <td class="num">18 509</td>
+                                    <td class="num">5 579</td>
+                                    <td class="num" style="color: var(--green);">30,1%</td>
+                                </tr>
+                                <tr>
+                                    <td>🇸🇹 São Tomé</td>
+                                    <td class="num">40 112</td>
+                                    <td class="num">11 858</td>
+                                    <td class="num">29,6%</td>
+                                </tr>
+                                <tr>
+                                    <td style="border-top: 2px solid var(--border);">🇧🇷 Brasil</td>
+                                    <td class="num">484 596</td>
+                                    <td class="num">38 713</td>
+                                    <td class="num" style="color: var(--text-muted);">8,0%</td>
+                                </tr>
+                                <tr>
+                                    <td>🇨🇳 China</td>
+                                    <td class="num">30 734</td>
+                                    <td class="num">1 991</td>
+                                    <td class="num" style="color: var(--text-muted);">6,5%</td>
+                                </tr>
+                                <tr style="background: var(--red-muted);">
+                                    <td>🇺🇦 Ucrânia</td>
+                                    <td class="num">79 232</td>
+                                    <td class="num">1 715</td>
+                                    <td class="num" style="color: var(--red); font-weight: 600;">2,2%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Asylum Section -->
+        <section id="asylum" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Proteção Internacional
+                </h2>
+            </div>
+            
+            <div class="grid-4">
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <span class="kpi-icon purple">📋</span>
+                        Pedidos 2024
+                    </div>
+                    <div class="kpi-value">2 677</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change down">↓ 0,6%</span>
+                        <span class="kpi-context">vs 2 693 em 2023</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <span class="kpi-icon green">✓</span>
+                        Taxa de Sucesso
+                    </div>
+                    <div class="kpi-value">46,5%</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change up">↑ 3.1pp</span>
+                        <span class="kpi-context">1 244 concessões</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <span class="kpi-icon red">🛡️</span>
+                        Estatuto Refugiado
+                    </div>
+                    <div class="kpi-value">7</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change down">↓ 97,6%</span>
+                        <span class="kpi-context">vs 293 em 2023</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <span class="kpi-icon cyan">📄</span>
+                        AR Provisória
+                    </div>
+                    <div class="kpi-value">1 236</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change up">↑ 44,7%</span>
+                        <span class="kpi-context">vs 854 em 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1rem;">
+                <div class="card-header">
+                    <span class="card-title">Evolução da Proteção Internacional (2017-2024)</span>
+                    <span class="card-badge purple">Pedidos e Concessões</span>
+                </div>
+                <div class="card-body">
+                    <div class="warning-box" style="margin-bottom: 1rem;">
+                        <span class="warning-icon">📉</span>
+                        <div class="insight-content">
+                            <div class="insight-title">Mudança de paradigma em 2024</div>
+                            <div class="insight-text">Queda drástica nas concessões de estatuto de refugiado (de 293 para 7) e proteção subsidiária (de 21 para 1), compensada por aumento nas autorizações de residência provisórias (+45%).</div>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ano</th>
+                                <th>Pedidos</th>
+                                <th>Refugiado</th>
+                                <th>Prot. Subsidiária</th>
+                                <th>AR Provisória</th>
+                                <th>Total Concessões</th>
+                                <th>Taxa Sucesso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2017</td>
+                                <td class="num">1 750</td>
+                                <td class="num">119</td>
+                                <td class="num">382</td>
+                                <td class="num">793</td>
+                                <td class="num">1 294</td>
+                                <td class="num">73,9%</td>
+                            </tr>
+                            <tr>
+                                <td>2018</td>
+                                <td class="num">1 272</td>
+                                <td class="num">286</td>
+                                <td class="num">405</td>
+                                <td class="num">652</td>
+                                <td class="num">1 343</td>
+                                <td class="num" style="color: var(--green);">105,6%</td>
+                            </tr>
+                            <tr>
+                                <td>2019</td>
+                                <td class="num">1 848</td>
+                                <td class="num">183</td>
+                                <td class="num">113</td>
+                                <td class="num">547</td>
+                                <td class="num">843</td>
+                                <td class="num">45,6%</td>
+                            </tr>
+                            <tr>
+                                <td>2020</td>
+                                <td class="num">1 002</td>
+                                <td class="num">77</td>
+                                <td class="num">17</td>
+                                <td class="num">449</td>
+                                <td class="num">543</td>
+                                <td class="num">54,2%</td>
+                            </tr>
+                            <tr>
+                                <td>2021</td>
+                                <td class="num">1 537</td>
+                                <td class="num">228</td>
+                                <td class="num">78</td>
+                                <td class="num">754</td>
+                                <td class="num">1 060</td>
+                                <td class="num">69,0%</td>
+                            </tr>
+                            <tr>
+                                <td>2022</td>
+                                <td class="num">1 991</td>
+                                <td class="num" style="color: var(--green);">593</td>
+                                <td class="num">57</td>
+                                <td class="num">771</td>
+                                <td class="num">1 421</td>
+                                <td class="num">71,4%</td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td class="num">2 693</td>
+                                <td class="num">293</td>
+                                <td class="num">21</td>
+                                <td class="num">854</td>
+                                <td class="num">1 168</td>
+                                <td class="num">43,4%</td>
+                            </tr>
+                            <tr style="background: var(--bg-highlight);">
+                                <td><strong>2024</strong></td>
+                                <td class="num"><strong>2 677</strong></td>
+                                <td class="num" style="color: var(--red);"><strong>7</strong></td>
+                                <td class="num" style="color: var(--red);"><strong>1</strong></td>
+                                <td class="num" style="color: var(--green);"><strong>1 236</strong></td>
+                                <td class="num"><strong>1 244</strong></td>
+                                <td class="num"><strong>46,5%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Backlog Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    Capacidade do Sistema
+                </h2>
+            </div>
+            
+            <div class="grid-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <span class="kpi-icon orange">📊</span>
+                        Relatório Intercalar
+                    </div>
+                    <div class="kpi-value">1,55 milhões</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change neutral">estimativa total</span>
+                        <span class="kpi-context">inclui pendentes</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <span class="kpi-icon red">⏳</span>
+                        Gap Estimado
+                    </div>
+                    <div class="kpi-value">450 mil</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change down">processos pendentes</span>
+                        <span class="kpi-context">Relat. - Stock</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <span class="kpi-icon green">⚡</span>
+                        Aceleração DUC/RAR
+                    </div>
+                    <div class="kpi-value">+886%</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change up">2023 → 2024</span>
+                        <span class="kpi-context">21,2 mil vs 2,2 mil</span>
+                    </div>
+                    <div class="sparkline">
+                        <svg viewBox="0 0 200 32" preserveAspectRatio="none">
+                            <path d="M0,30 L40,30 L80,29 L120,26 L160,10 L200,2" fill="none" stroke="var(--green)" stroke-width="2"/>
+                            <path d="M0,30 L40,30 L80,29 L120,26 L160,10 L200,2 L200,32 L0,32 Z" fill="var(--green-muted)"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Radar Chart Section -->
+    <section class="section" id="radar-chart" style="max-width: 1400px; margin: 0 auto; padding: 0 1.5rem 1.5rem;">
+        <div class="section-header">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle><line x1="12" y1="2" x2="12" y2="6"></line></svg>
+                Radar de Qualidade da Proteção Internacional
+            </h2>
+            <span class="header-badge" style="background: var(--cyan-muted); color: var(--cyan);">2017-2024</span>
+        </div>
+        
+        <div class="card">
+            <div class="card-body" style="padding: 1.5rem;">
+                <!-- Timeline Selector -->
+                <div class="radar-timeline">
+                    <span class="timeline-label">Horizonte Temporal</span>
+                    <div class="timeline-track">
+                        <button class="timeline-point" data-year="2017">2017</button>
+                        <button class="timeline-point" data-year="2018">2018</button>
+                        <button class="timeline-point" data-year="2019">2019</button>
+                        <button class="timeline-point" data-year="2020">2020</button>
+                        <button class="timeline-point" data-year="2021">2021</button>
+                        <button class="timeline-point" data-year="2022">2022</button>
+                        <button class="timeline-point" data-year="2023">2023</button>
+                        <button class="timeline-point active" data-year="2024">2024</button>
+                    </div>
+                    <div class="timeline-controls">
+                        <button class="timeline-btn" id="playBtn" title="Play">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="radar-layout">
+                    <!-- Radar Chart Container -->
+                    <div class="radar-container">
+                        <div class="radar-year-display" id="radarYearDisplay">2024</div>
+                        
+                        <svg id="radarChart" viewBox="-50 0 700 600" class="radar-svg">
+                            <defs>
+                                <!-- Gradiente radial para fundo -->
+                                <radialGradient id="radarBgGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" style="stop-color:rgba(57,197,207,0.15)"/>
+                                    <stop offset="100%" style="stop-color:rgba(57,197,207,0.02)"/>
+                                </radialGradient>
+                            </defs>
+                            
+                            <!-- Background -->
+                            <circle cx="300" cy="300" r="220" fill="url(#radarBgGrad)"/>
+                            
+                            <!-- Radar rings (escala invertida: 100% centro, 0% periferia) -->
+                            <g class="radar-rings">
+                                <circle cx="300" cy="300" r="220" fill="none" stroke="rgba(57,197,207,0.2)" stroke-width="1"/>
+                                <circle cx="300" cy="300" r="176" fill="none" stroke="rgba(57,197,207,0.15)" stroke-width="1"/>
+                                <circle cx="300" cy="300" r="132" fill="none" stroke="rgba(57,197,207,0.12)" stroke-width="1"/>
+                                <circle cx="300" cy="300" r="88" fill="none" stroke="rgba(57,197,207,0.1)" stroke-width="1"/>
+                                <circle cx="300" cy="300" r="44" fill="none" stroke="rgba(57,197,207,0.08)" stroke-width="1"/>
+                                <!-- Centro (bullseye) -->
+                                <circle cx="300" cy="300" r="8" fill="var(--cyan)" opacity="0.5"/>
+                            </g>
+                            
+                            <!-- Sector dividers -->
+                            <g class="radar-sectors">
+                                <line x1="300" y1="300" x2="300" y2="50" stroke="rgba(57,197,207,0.25)" stroke-width="1"/>
+                                <line x1="300" y1="300" x2="538" y2="213" stroke="rgba(57,197,207,0.25)" stroke-width="1"/>
+                                <line x1="300" y1="300" x2="447" y2="492" stroke="rgba(57,197,207,0.25)" stroke-width="1"/>
+                                <line x1="300" y1="300" x2="153" y2="492" stroke="rgba(57,197,207,0.25)" stroke-width="1"/>
+                                <line x1="300" y1="300" x2="62" y2="213" stroke="rgba(57,197,207,0.25)" stroke-width="1"/>
+                            </g>
+                            
+                            <!-- Percentage labels (invertidos: 100% centro, 0% periferia) -->
+                            <g class="radar-percent-labels">
+                                <text x="312" y="525" fill="rgba(255,255,255,0.35)" font-size="10">0%</text>
+                                <text x="312" y="481" fill="rgba(255,255,255,0.35)" font-size="10">20%</text>
+                                <text x="312" y="437" fill="rgba(255,255,255,0.35)" font-size="10">40%</text>
+                                <text x="312" y="393" fill="rgba(255,255,255,0.35)" font-size="10">60%</text>
+                                <text x="312" y="349" fill="rgba(255,255,255,0.35)" font-size="10">80%</text>
+                                <text x="312" y="305" fill="rgba(255,255,255,0.5)" font-size="10" font-weight="600">100%</text>
+                            </g>
+                            
+                            <!-- Sector labels (reposicionadas para não cortar) -->
+                            <g class="radar-sector-labels">
+                                <text x="300" y="35" fill="var(--text-primary)" font-size="14" font-weight="600" text-anchor="middle">Capacidade</text>
+                                <text x="555" y="200" fill="var(--text-primary)" font-size="14" font-weight="600" text-anchor="start">Proteção</text>
+                                <text x="555" y="218" fill="var(--text-muted)" font-size="11" text-anchor="start">Definitiva</text>
+                                <text x="465" y="540" fill="var(--text-primary)" font-size="14" font-weight="600" text-anchor="middle">Eficácia</text>
+                                <text x="135" y="540" fill="var(--text-primary)" font-size="14" font-weight="600" text-anchor="middle">Estabilidade</text>
+                                <text x="0" y="200" fill="var(--text-primary)" font-size="14" font-weight="600" text-anchor="start">Conformidade</text>
+                                <text x="0" y="218" fill="var(--text-muted)" font-size="11" text-anchor="start">CEAS</text>
+                            </g>
+                            
+                            <!-- Data polygon (área de qualidade) -->
+                            <polygon id="radarPolygon" class="radar-polygon" points="" 
+                                fill="rgba(57,197,207,0.15)" stroke="var(--cyan)" stroke-width="2"/>
+                            
+                            <!-- Data points container -->
+                            <g id="radarPoints" class="radar-points"></g>
+                        </svg>
+                        
+                        <!-- Tooltip -->
+                        <div id="radarTooltip" class="radar-tooltip"></div>
+                        
+                        <!-- Legend -->
+                        <div class="radar-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: var(--green);"></span>
+                                <span>Bom (≥60%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: var(--orange);"></span>
+                                <span>Atenção (30-60%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: var(--red);"></span>
+                                <span>Crítico (<30%)</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Summary Values (abaixo da legenda) -->
+                        <div class="radar-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Capacidade</span>
+                                <span class="summary-value" id="sumCapacidade">1%</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Prot. Definitiva</span>
+                                <span class="summary-value" id="sumProtecao">0,6%</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Eficácia</span>
+                                <span class="summary-value" id="sumEficacia">46,5%</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Estabilidade</span>
+                                <span class="summary-value" id="sumEstabilidade">99%</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Conf. CEAS</span>
+                                <span class="summary-value" id="sumCEAS">0,6%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dimensions Explanation Box -->
+                    <div class="dimensions-box">
+                        <h4 class="dimensions-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Dimensões do Índice
+                        </h4>
+                        <p class="dimensions-intro">Quanto mais próximo do <strong>centro (100%)</strong>, melhor a qualidade do sistema de proteção.</p>
+                        
+                        <div class="dimension-item">
+                            <div class="dimension-header">
+                                <span class="dimension-icon" style="background: var(--red);">C</span>
+                                <span class="dimension-name">Capacidade</span>
+                            </div>
+                            <p class="dimension-desc">Folga do sistema face à procura. <strong>100%</strong> = sistema com capacidade de resposta; <strong>0%</strong> = sistema sobrecarregado.</p>
+                            <code class="dimension-formula">100% − (Pedidos ÷ Pico histórico)</code>
+                        </div>
+                        
+                        <div class="dimension-item">
+                            <div class="dimension-header">
+                                <span class="dimension-icon" style="background: var(--green);">P</span>
+                                <span class="dimension-name">Proteção Definitiva</span>
+                            </div>
+                            <p class="dimension-desc">Peso da proteção robusta (refugiado + subsidiária) no total de concessões. <strong>100%</strong> = toda proteção é definitiva.</p>
+                            <code class="dimension-formula">(Refugiado + Subsidiária) ÷ Total Concessões</code>
+                        </div>
+                        
+                        <div class="dimension-item">
+                            <div class="dimension-header">
+                                <span class="dimension-icon" style="background: var(--blue);">E</span>
+                                <span class="dimension-name">Eficácia</span>
+                            </div>
+                            <p class="dimension-desc">Taxa de sucesso dos pedidos. <strong>100%</strong> = todos os pedidos resultam em proteção.</p>
+                            <code class="dimension-formula">Total Concessões ÷ Pedidos</code>
+                        </div>
+                        
+                        <div class="dimension-item">
+                            <div class="dimension-header">
+                                <span class="dimension-icon" style="background: var(--purple);">S</span>
+                                <span class="dimension-name">Estabilidade</span>
+                            </div>
+                            <p class="dimension-desc">Previsibilidade do sistema (variação ano-a-ano invertida). <strong>100%</strong> = sistema estável; <strong>0%</strong> = alta volatilidade.</p>
+                            <code class="dimension-formula">100% − |Variação YoY|</code>
+                        </div>
+                        
+                        <div class="dimension-item">
+                            <div class="dimension-header">
+                                <span class="dimension-icon" style="background: var(--cyan);">U</span>
+                                <span class="dimension-name">Conformidade CEAS</span>
+                            </div>
+                            <p class="dimension-desc">Alinhamento com standards europeus (peso do estatuto de refugiado). <strong>100%</strong> = plena conformidade com Convenção de Genebra.</p>
+                            <code class="dimension-formula">Estatuto Refugiado ÷ Total Concessões</code>
+                        </div>
+                        
+                        <div class="dimension-alert" id="dimensionAlert">
+                            <strong>⚠️ Alerta 2024:</strong> Colapso da proteção definitiva (0,6%) e conformidade CEAS (0,6%) indicam mudança estrutural para regime de proteção provisória.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Radar Chart Styles -->
+    <style>
+        .radar-timeline {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .timeline-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        .timeline-track {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .timeline-point {
+            background: var(--bg-highlight);
+            border: 2px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.75rem 1.25rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 70px;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .timeline-point:hover {
+            border-color: var(--cyan);
+            color: var(--text-primary);
+            background: var(--cyan-muted);
+        }
+        
+        .timeline-point:active {
+            transform: scale(0.95);
+        }
+        
+        .timeline-point.active {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: var(--bg-dark);
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(57,197,207,0.4);
+        }
+        
+        .timeline-controls {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .timeline-btn {
+            background: var(--bg-highlight);
+            border: 2px solid var(--border);
+            color: var(--text-secondary);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .timeline-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        .timeline-btn:hover, .timeline-btn.playing {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(57,197,207,0.4);
+        }
+        
+        .timeline-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .radar-layout {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 2.5rem;
+            align-items: start;
+        }
+        
+        @media (max-width: 1200px) {
+            .radar-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .radar-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .radar-year-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.06);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .radar-svg {
+            width: 100%;
+            max-width: 620px;
+            height: auto;
+        }
+        
+        .radar-polygon {
+            transition: all 0.6s ease;
+        }
+        
+        .radar-point {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .radar-point:hover {
+            filter: brightness(1.4) drop-shadow(0 0 15px currentColor);
+        }
+        
+        .radar-tooltip {
+            position: absolute;
+            background: var(--bg-card);
+            border: 2px solid var(--cyan);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            font-size: 1rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 100;
+            min-width: 260px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        
+        .radar-tooltip.visible {
+            opacity: 1;
+        }
+        
+        .tooltip-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .tooltip-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tooltip-detail {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        .radar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-highlight);
+            border-radius: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+        
+        /* Dimensions Box - Touch Optimized */
+        .dimensions-box {
+            background: var(--bg-highlight);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+        }
+        
+        .dimensions-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .dimensions-title svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .dimensions-intro {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.5;
+        }
+        
+        .dimension-item {
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .dimension-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0.75rem;
+        }
+        
+        .dimension-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dimension-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+        }
+        
+        .dimension-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .dimension-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dimension-formula {
+            display: block;
+            font-size: 0.8rem;
+            background: var(--bg-dark);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            color: var(--cyan);
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+        }
+        
+        .dimension-alert {
+            background: rgba(248,81,73,0.1);
+            border: 2px solid rgba(248,81,73,0.4);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+        
+        .dimension-alert strong {
+            color: var(--red);
+        }
+        
+        .radar-summary {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 1.5rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--bg-highlight);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        
+        .summary-item {
+            text-align: center;
+            min-width: 90px;
+        }
+        
+        .summary-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+        }
+        
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-track {
+                flex-wrap: wrap;
+            }
+            
+            .radar-summary {
+                gap: 1.5rem;
+            }
+            
+            .summary-item {
+                flex: 1;
+                min-width: 80px;
+            }
+        }
+    </style>
+
+    <!-- News Section -->
+        <section class="section" id="noticias" style="max-width: 1600px; margin: 0 auto; padding: 0 2rem;">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path></svg>
+                    Notícias — Monitorização de Fontes Abertas
+                </h2>
+                <span class="header-badge" style="background: var(--orange-muted); color: var(--orange);">FEED RSS</span>
+            </div>
+            
+            <div class="card nt-aviso" id="nt-aviso" hidden>
+                <div class="card-body">
+                    <p class="ev-aviso-titulo">Ainda não foram recolhidas notícias.</p>
+                    <p class="ev-aviso-texto">
+                        Execute <code>python scripts/extrair_noticias.py</code> localmente, ou o fluxo
+                        <em>Atualizar dados do painel</em> no separador Actions do repositório.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="nt-cartao" hidden>
+                <div class="card-header">
+                    <span class="card-title">Títulos recolhidos</span>
+                    <span class="card-badge orange" id="nt-contagem">—</span>
+                </div>
+                <div class="card-body">
+                    <div class="nt-filtros" id="nt-filtros"></div>
+                    <ul class="nt-lista" id="nt-lista"></ul>
+                    <p class="ev-proveniencia" id="nt-proveniencia"></p>
+                </div>
+            </div>
+
+            <p class="news-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align: middle; margin-right: 6px;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                O painel apresenta apenas o título, a fonte e a data de cada notícia. Selecione um título
+                para ler o artigo no sítio de origem. Para consultar o agregador completo, utilize o botão
+                <strong>Notícias</strong> na barra de navegação.
+            </p>
+        </section>
+
+        <!-- Distribuição Geográfica Section -->
+        <section id="geografia" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                    Distribuição Geográfica
+                </h2>
+                <span class="card-badge blue">Fonte: AIMA 2024</span>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Concentração Litoral — Top 4 Distritos</span>
+                        <span class="card-badge blue">71,3% do total</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="margin-bottom:1rem;font-size:0.85rem;color:var(--text-secondary);">
+                            <strong style="color:var(--blue);">1 100 670</strong> dos 1 543 697 residentes estrangeiros concentram-se em 4 distritos costeiros.
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                            <div>
+                                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:3px;">
+                                    <span>🏙️ Lisboa</span><span style="color:var(--blue);font-weight:600;">~40%</span>
+                                </div>
+                                <div style="background:var(--bg-highlight);border-radius:4px;height:8px;"><div style="width:40%;height:8px;background:var(--blue);border-radius:4px;"></div></div>
+                            </div>
+                            <div>
+                                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:3px;">
+                                    <span>🌊 Faro (Algarve)</span><span style="color:var(--green);font-weight:600;">~13%</span>
+                                </div>
+                                <div style="background:var(--bg-highlight);border-radius:4px;height:8px;"><div style="width:13%;height:8px;background:var(--green);border-radius:4px;"></div></div>
+                            </div>
+                            <div>
+                                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:3px;">
+                                    <span>🏭 Setúbal</span><span style="color:var(--purple);font-weight:600;">~10%</span>
+                                </div>
+                                <div style="background:var(--bg-highlight);border-radius:4px;height:8px;"><div style="width:10%;height:8px;background:var(--purple);border-radius:4px;"></div></div>
+                            </div>
+                            <div>
+                                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:3px;">
+                                    <span>🔷 Porto</span><span style="color:var(--orange);font-weight:600;">~8%</span>
+                                </div>
+                                <div style="background:var(--bg-highlight);border-radius:4px;height:8px;"><div style="width:8%;height:8px;background:var(--orange);border-radius:4px;"></div></div>
+                            </div>
+                            <div>
+                                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:3px;">
+                                    <span>🗺️ Restantes distritos</span><span style="color:var(--text-muted);font-weight:600;">28,7%</span>
+                                </div>
+                                <div style="background:var(--bg-highlight);border-radius:4px;height:8px;"><div style="width:28.7%;height:8px;background:var(--text-muted);border-radius:4px;"></div></div>
+                            </div>
+                        </div>
+                        <div style="margin-top:1rem;padding:0.75rem;background:var(--blue-muted);border-radius:6px;font-size:0.8rem;color:var(--text-secondary);">
+                            💡 Lisboa ultrapassa 200 mil residentes estrangeiros. A imigração dispersa-se crescentemente para subúrbios (Sintra, Cascais, Amadora, Loures, Odivelas) e para territórios rurais, agrícolas e turísticos.
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Motivos de Concessão — Novos Títulos 2024</span>
+                        <span class="card-badge green">218 332 títulos</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="margin-bottom:1rem;font-size:0.85rem;color:var(--text-secondary);">
+                            Atividade profissional e CPLP representam <strong style="color:var(--green);">56,3%</strong> das novas concessões.
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                            <div class="kpi-card" style="padding:0.75rem;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.8rem;color:var(--text-secondary);">💼 Atividade Profissional</div>
+                                        <div style="font-size:1.1rem;font-weight:700;color:var(--green);">63 527</div>
+                                    </div>
+                                    <span style="font-size:0.75rem;color:var(--green);">29,1%</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card" style="padding:0.75rem;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.8rem;color:var(--text-secondary);">🌍 CPLP</div>
+                                        <div style="font-size:1.1rem;font-weight:700;color:var(--blue);">59 372</div>
+                                    </div>
+                                    <span style="font-size:0.75rem;color:var(--blue);">27,2%</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card" style="padding:0.75rem;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.8rem;color:var(--text-secondary);">📈 Investimento (ARI/Golden Visa)</div>
+                                        <div style="font-size:1.1rem;font-weight:700;color:var(--orange);">2 081</div>
+                                    </div>
+                                    <span style="font-size:0.75rem;color:var(--orange);">0,95%</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card" style="padding:0.75rem;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.8rem;color:var(--text-secondary);">🏠 Reagrupamento Familiar</div>
+                                        <div style="font-size:1.1rem;font-weight:700;color:var(--purple);">2 909</div>
+                                    </div>
+                                    <span style="font-size:0.75rem;color:var(--purple);">1,33%</span>
+                                </div>
+                            </div>
+                            <div style="padding:0.75rem;background:var(--green-muted);border-radius:6px;font-size:0.8rem;color:var(--text-secondary);">
+                                ⚠️ Dados refletem a <strong>capacidade de resposta da AIMA</strong>, não o fluxo real de entrada. Prevê-se que 2025 registe valores expressivos por processos anteriores a junho 2024.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proteção Temporária & Vulnerabilidade Section -->
+        <section id="protecao-temporaria" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Proteção Temporária & Grupos Vulneráveis
+                </h2>
+                <span class="card-badge orange">Fonte: AIMA 2024</span>
+            </div>
+            <div class="grid-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <div class="kpi-icon blue">🇺🇦</div>
+                        Proteção Temporária Total
+                    </div>
+                    <div class="kpi-value" style="color:var(--blue);">61 242</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-context">Maioritariamente ucranianos. Proteção alargada até 2026 (Resolução do Conselho de Ministros, fev. 2025).</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <div class="kpi-icon orange">👦</div>
+                        Menores Não Acompanhados (Asilo)
+                    </div>
+                    <div class="kpi-value" style="color:var(--orange);">204</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-change up">↑ 151,9%</span>
+                        <span class="kpi-context">vs ano anterior. Mais de metade oriundos da Gâmbia.</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">
+                        <div class="kpi-icon purple">✈️</div>
+                        Recolocação Humanitária 2024
+                    </div>
+                    <div class="kpi-value" style="color:var(--purple);">198</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-context">152 afegãos + 46 da Somália, Guiné-Conacri, Líbia e Etiópia. No âmbito de compromissos internacionais.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="margin-top:1rem;">
+                <div class="card-header">
+                    <span class="card-title">⚠️ Alerta: Menores Não Acompanhados — Tendência Preocupante</span>
+                    <span class="card-badge orange">Vulnerabilidade</span>
+                </div>
+                <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+                    <div>
+                        <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
+                            Em 2024, Portugal registou <strong style="color:var(--orange);">204 pedidos de asilo de menores não acompanhados</strong>, um aumento de 151,9% face ao ano anterior. Mais de metade são provenientes da <strong>Gâmbia</strong>, inserindo-se em rotas migratórias de cariz predominantemente laboral-masculino do continente africano.
+                        </p>
+                        <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin-top:0.75rem;">
+                            Este grupo exige respostas especializadas em termos de acolhimento, tutela legal, escolarização e acompanhamento psicossocial — desafios crescentes para os serviços de proteção de menores.
+                        </p>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                        <div style="background:var(--orange-muted);border-radius:8px;padding:0.75rem;">
+                            <div style="font-size:0.75rem;color:var(--orange);font-weight:600;margin-bottom:0.25rem;">PRINCIPAL ORIGEM</div>
+                            <div style="font-size:1rem;font-weight:700;">🇬🇲 Gâmbia (&gt;50%)</div>
+                        </div>
+                        <div style="background:var(--red-muted);border-radius:8px;padding:0.75rem;">
+                            <div style="font-size:0.75rem;color:var(--red);font-weight:600;margin-bottom:0.25rem;">CRESCIMENTO ANUAL</div>
+                            <div style="font-size:1rem;font-weight:700;">+151,9% (de ~81 para 204)</div>
+                        </div>
+                        <div style="background:var(--blue-muted);border-radius:8px;padding:0.75rem;">
+                            <div style="font-size:0.75rem;color:var(--blue);font-weight:600;margin-bottom:0.25rem;">CONTEXTO</div>
+                            <div style="font-size:0.85rem;">Inserido em padrão de migração laboral masculina da África Ocidental (ver Gâmbia: rácio M/F 14,6)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nota de Correção Estatística Section -->
+        <section id="nota-metodologica" class="section">
+            <div class="card" style="border-color:var(--orange);border-left:3px solid var(--orange);">
+                <div class="card-header" style="background:var(--orange-muted);">
+                    <span class="card-title" style="color:var(--orange);">📊 Nota de Correção Estatística — Série Histórica 2023</span>
+                    <span class="card-badge orange">Importante</span>
+                </div>
+                <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+                    <div>
+                        <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
+                            O Relatório AIMA 2024 introduziu uma <strong>correção estatística retroativa</strong> ao número de residentes estrangeiros em anos anteriores, resultante do trabalho da Estrutura de Missão para a Recuperação de Processos Pendentes.
+                        </p>
+                        <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin-top:0.75rem;">
+                            Esta revisão altera a leitura do crescimento: usando o valor corrigido de 2023 (1,305 milhões), o crescimento real em 2024 foi de <strong style="color:var(--orange);">+18,3%</strong> — não os ~48% que resultariam de comparar com o valor anterior não revisto (1,045 milhões).
+                        </p>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                        <div style="display:flex;align-items:center;gap:1rem;background:var(--bg-highlight);border-radius:8px;padding:0.75rem;">
+                            <div style="text-align:center;min-width:90px;">
+                                <div style="font-size:0.7rem;color:var(--text-muted);">2023 (antigo)</div>
+                                <div style="font-size:1rem;font-weight:700;color:var(--red);">1 044 606</div>
+                            </div>
+                            <div style="font-size:1.2rem;color:var(--orange);">→</div>
+                            <div style="text-align:center;min-width:90px;">
+                                <div style="font-size:0.7rem;color:var(--text-muted);">2023 (revisto)</div>
+                                <div style="font-size:1rem;font-weight:700;color:var(--green);">1 304 833</div>
+                            </div>
+                            <div style="font-size:0.75rem;color:var(--orange);font-weight:600;">+260 227</div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:1rem;background:var(--bg-highlight);border-radius:8px;padding:0.75rem;">
+                            <div style="text-align:center;min-width:90px;">
+                                <div style="font-size:0.7rem;color:var(--text-muted);">Crescimento aparente</div>
+                                <div style="font-size:1rem;font-weight:700;color:var(--red);">+47,8%</div>
+                            </div>
+                            <div style="font-size:1.2rem;color:var(--orange);">vs</div>
+                            <div style="text-align:center;min-width:90px;">
+                                <div style="font-size:0.7rem;color:var(--text-muted);">Crescimento real</div>
+                                <div style="font-size:1rem;font-weight:700;color:var(--green);">+18,3%</div>
+                            </div>
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);padding:0.5rem;">
+                            Fonte: AIMA — Relatório de Migrações e Asilo 2024, pág. de metodologia.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+    <!-- ================================================================
+         Secção de atualização contínua (Eurostat)
+         Os valores são lidos dos ficheiros JSON em data/, gerados pelo
+         fluxo .github/workflows/atualizar-dados.yml. Nada nesta secção
+         está escrito no HTML.
+         ================================================================ -->
+    <section class="section" id="dados-vivos" style="max-width: 1400px; margin: 0 auto; padding: 0 1.5rem 1.5rem;">
+        <div class="section-header">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                Atualização Contínua — Eurostat
+            </h2>
+            <span class="header-badge" id="ev-badge-estado" style="background: var(--cyan-muted); color: var(--cyan);">A CARREGAR</span>
+        </div>
+
+        <!-- Aviso de estado: visível apenas quando não há dados extraídos -->
+        <div class="card ev-aviso" id="ev-aviso" hidden>
+            <div class="card-body">
+                <p class="ev-aviso-titulo">Ainda não existem dados extraídos.</p>
+                <p class="ev-aviso-texto">
+                    Execute <code>python scripts/extrair_dados.py</code> localmente, ou o fluxo
+                    <em>Atualizar dados do painel</em> no separador Actions do repositório.
+                    As restantes secções do painel não dependem desta extração.
+                </p>
+            </div>
+        </div>
+
+        <div id="ev-conteudo" hidden>
+            <div class="grid-3" style="margin-bottom: 1.5rem;">
+                <div class="kpi-card">
+                    <div class="kpi-icon blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle></svg>
+                    </div>
+                    <div class="kpi-label">Pedidos de asilo — último mês</div>
+                    <div class="kpi-value" id="ev-kpi-pedidos">—</div>
+                    <div class="kpi-change neutral" id="ev-kpi-pedidos-var">—</div>
+                    <div class="kpi-footer"><span class="kpi-context" id="ev-kpi-pedidos-ctx">—</span></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div class="kpi-label">Pendentes no fim do mês</div>
+                    <div class="kpi-value" id="ev-kpi-pendentes">—</div>
+                    <div class="kpi-change neutral" id="ev-kpi-pendentes-var">—</div>
+                    <div class="kpi-footer"><span class="kpi-context" id="ev-kpi-pendentes-ctx">—</span></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon cyan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </div>
+                    <div class="kpi-label">Acumulado dos últimos 12 meses</div>
+                    <div class="kpi-value" id="ev-kpi-ano">—</div>
+                    <div class="kpi-change neutral" id="ev-kpi-ano-var">—</div>
+                    <div class="kpi-footer"><span class="kpi-context" id="ev-kpi-ano-ctx">—</span></div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="card-header">
+                    <span class="card-title">Pedidos de asilo, série mensal</span>
+                    <span class="card-badge blue">Fonte: Eurostat</span>
+                </div>
+                <div class="card-body">
+                    <div class="ev-legenda" id="ev-legenda-mensal"></div>
+                    <div class="ev-grafico-caixa">
+                        <svg id="ev-grafico-mensal" viewBox="0 0 900 320" preserveAspectRatio="xMidYMid meet" role="img"
+                             aria-label="Evolução mensal dos pedidos de asilo em Portugal"></svg>
+                    </div>
+                    <p class="ev-proveniencia" id="ev-prov-mensal"></p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Pedidos pendentes, série mensal</span>
+                        <span class="card-badge orange">Fonte: Eurostat</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="ev-grafico-caixa">
+                            <svg id="ev-grafico-pendentes" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet" role="img"
+                                 aria-label="Pedidos de asilo pendentes no fim de cada mês"></svg>
+                        </div>
+                        <p class="ev-proveniencia" id="ev-prov-pendentes"></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Decisões de primeira instância</span>
+                        <span class="card-badge purple">Fonte: Eurostat</span>
+                    </div>
+                    <div class="card-body">
+                        <table class="ev-tabela" id="ev-tabela-decisoes">
+                            <thead><tr><th>Tipo de decisão</th><th>Ano</th><th>Valor</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="ev-proveniencia" id="ev-prov-decisoes"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card ev-nota-comparacao">
+                <div class="card-body">
+                    <p><strong>Nota de comparabilidade.</strong> Os valores desta secção provêm do Eurostat e
+                    não substituem os das restantes secções, apuradas a partir do Relatório de Migrações e Asilo
+                    da Agência para a Integração, Migrações e Asilo (AIMA). As duas fontes seguem métodos de apuramento distintos — registo administrativo, num
+                    caso; estatística harmonizada ao nível europeu, no outro — pelo que os totais não são
+                    diretamente comparáveis nem devem ser somados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-branding">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                            <line x1="12" y1="2" x2="12" y2="6"></line>
+                        </svg>
+                        <div>
+                            <strong>Radar de Proteção Internacional</strong>
+                            <span>Painel Analítico de Imigração e Asilo</span>
+                        </div>
+                    </div>
+                    <div class="footer-institution">
+                        <span class="institution-badge">SGGov</span>
+                        <span class="institution-badge">DSSD</span>
+                        <span class="institution-badge">UPE</span>
+                    </div>
+                </div>
+                
+                <div class="footer-methodology">
+                    <h4>📋 Nota Metodológica</h4>
+                    <p>Os índices do Radar de Qualidade são calculados a partir dos dados brutos do Relatório de Migrações e Asilo. 
+                    <strong>Capacidade</strong> = 100% − (Pedidos ÷ Pico histórico); 
+                    <strong>Proteção Definitiva</strong> = (Refugiado + Subsidiária) ÷ Total Concessões; 
+                    <strong>Eficácia</strong> = Total Concessões ÷ Pedidos; 
+                    <strong>Estabilidade</strong> = 100% − |Variação YoY|; 
+                    <strong>Conformidade CEAS</strong> = Estatuto Refugiado ÷ Total Concessões. 
+                    A escala invertida (100% no centro) indica que valores mais próximos do centro representam melhor desempenho do sistema.</p>
+                </div>
+            </div>
+            
+            <div class="footer-sources">
+                <div class="source-item">
+                    <strong>Fontes de Dados</strong>
+                    <span>AIMA – Relatório de Migrações e Asilo 2024 · SEF (dados históricos) · INE · Eurostat</span>
+                </div>
+                <div class="source-item">
+                    <strong>Conteúdo Editorial</strong>
+                    <span>27 de abril de 2026 · secções apuradas a partir do Relatório de Migrações e Asilo da AIMA, de atualização anual</span>
+                </div>
+                <div class="source-item">
+                    <strong>Extração Automática</strong>
+                    <span id="rodape-extracao">sem dados extraídos</span>
+                </div>
+                <div class="source-item">
+                    <strong>Desenvolvimento</strong>
+                    <span>Secretaria-Geral do Governo (SGGov) · Direção de Serviços de Suporte à Decisão (DSSD) · Unidade de Pesquisa e Estatísticas (UPE)</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <style>
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .footer-main {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-branding {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .footer-logo svg {
+            color: var(--cyan);
+        }
+        
+        .footer-logo strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+        
+        .footer-logo span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .footer-institution {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .institution-badge {
+            background: var(--bg-highlight);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .footer-methodology {
+            background: var(--bg-highlight);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+        
+        .footer-methodology h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .footer-methodology p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .footer-methodology strong {
+            color: var(--cyan);
+        }
+        
+        .footer-sources {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .source-item strong {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.35rem;
+        }
+        
+        .source-item span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        @media (max-width: 900px) {
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-sources {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        // ============================================
+        // Fullscreen Mode
+        // ============================================
+        
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().then(() => {
+                    updateFullscreenButton(true);
+                    showFullscreenIndicator('Modo Ecrã Completo Ativado');
+                }).catch(err => {
+                    console.log('Fullscreen error:', err);
+                });
+            } else {
+                document.exitFullscreen().then(() => {
+                    updateFullscreenButton(false);
+                }).catch(err => {
+                    console.log('Exit fullscreen error:', err);
+                });
+            }
+        }
+        
+        function updateFullscreenButton(isFullscreen) {
+            const enterIcon = document.querySelector('.fs-enter');
+            const exitIcon = document.querySelector('.fs-exit');
+            if (isFullscreen) {
+                enterIcon.style.display = 'none';
+                exitIcon.style.display = 'block';
+            } else {
+                enterIcon.style.display = 'block';
+                exitIcon.style.display = 'none';
+            }
+        }
+        
+        function showFullscreenIndicator(message) {
+            // Remove existing indicator
+            const existing = document.querySelector('.fullscreen-indicator');
+            if (existing) existing.remove();
+            
+            const indicator = document.createElement('div');
+            indicator.className = 'fullscreen-indicator';
+            indicator.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="margin-right: 10px; vertical-align: middle;">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                </svg>
+                ${message}
+            `;
+            document.body.appendChild(indicator);
+            indicator.style.display = 'block';
+            
+            setTimeout(() => indicator.remove(), 2500);
+        }
+        
+        // Listen for fullscreen changes (e.g., ESC key)
+        document.addEventListener('fullscreenchange', () => {
+            updateFullscreenButton(!!document.fullscreenElement);
+        });
+        
+        // Keyboard shortcut: F11 or F for fullscreen
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'f' || e.key === 'F') {
+                // Only if not typing in an input
+                if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    toggleFullscreen();
+                }
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animate on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .kpi-card').forEach(el => observer.observe(el));
+
+        // ============================================
+        // News Popup - Inoreader Integration
+        // ============================================
+        
+        const INOREADER_URL = 'https://www.inoreader.com/stream/user/1003601729/tag/tema_imigracao/view/html?cs=m';
+        
+        function openNewsModal() {
+            const width = 900;
+            const height = 700;
+            const left = (screen.width - width) / 2;
+            const top = (screen.height - height) / 2;
+            
+            window.open(
+                INOREADER_URL,
+                'RadarNoticias',
+                `width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes,toolbar=no,menubar=no,status=no`
+            );
+        }
+
+        // ============================================
+        // Radar Chart - Índice de Qualidade da Proteção
+        // ============================================
+        
+        // Dados brutos por ano
+        const rawData = {
+            2017: { pedidos: 1750, refugiado: 119, subsidiaria: 382, provisoria: 793 },
+            2018: { pedidos: 1272, refugiado: 286, subsidiaria: 405, provisoria: 652 },
+            2019: { pedidos: 1848, refugiado: 183, subsidiaria: 113, provisoria: 547 },
+            2020: { pedidos: 1002, refugiado: 77, subsidiaria: 17, provisoria: 449 },
+            2021: { pedidos: 1537, refugiado: 228, subsidiaria: 78, provisoria: 754 },
+            2022: { pedidos: 1991, refugiado: 593, subsidiaria: 57, provisoria: 771 },
+            2023: { pedidos: 2693, refugiado: 293, subsidiaria: 21, provisoria: 854 },
+            2024: { pedidos: 2677, refugiado: 7, subsidiaria: 1, provisoria: 1236 }
+        };
+        
+        const maxPedidos = 2700; // Pico histórico aproximado
+        
+        // Calcular índices normalizados (0-100%)
+        function calcIndices(year) {
+            const d = rawData[year];
+            const total = d.refugiado + d.subsidiaria + d.provisoria;
+            const definitiva = d.refugiado + d.subsidiaria;
+            
+            // Capacidade: 100% - (pedidos / pico) → mais pedidos = menos capacidade
+            const capacidade = Math.max(0, 100 - (d.pedidos / maxPedidos * 100));
+            
+            // Proteção Definitiva: (refugiado + subsidiária) / total concessões
+            const protecao = total > 0 ? (definitiva / total * 100) : 0;
+            
+            // Eficácia: total concessões / pedidos (cap at 100%)
+            const eficacia = Math.min(100, total / d.pedidos * 100);
+            
+            // Estabilidade: 100% - |variação YoY| (usando pedidos como proxy)
+            let estabilidade = 100;
+            if (year > 2017) {
+                const prevPedidos = rawData[year - 1].pedidos;
+                const variacaoAbs = Math.abs((d.pedidos - prevPedidos) / prevPedidos * 100);
+                estabilidade = Math.max(0, 100 - variacaoAbs);
+            }
+            
+            // Conformidade CEAS: refugiado / total concessões
+            const ceas = total > 0 ? (d.refugiado / total * 100) : 0;
+            
+            return {
+                capacidade: Math.round(capacidade * 10) / 10,
+                protecao: Math.round(protecao * 10) / 10,
+                eficacia: Math.round(eficacia * 10) / 10,
+                estabilidade: Math.round(estabilidade * 10) / 10,
+                ceas: Math.round(ceas * 10) / 10,
+                // Dados brutos para tooltips
+                raw: d,
+                totalConcessoes: total,
+                definitiva: definitiva
+            };
+        }
+        
+        const centerX = 300;
+        const centerY = 300;
+        const maxRadius = 220;
+        
+        // Ângulos dos 5 eixos (começando do topo, sentido horário)
+        const angles = [-90, -18, 54, 126, 198].map(a => a * Math.PI / 180);
+        
+        // ESCALA INVERTIDA: 100% = centro (raio 0), 0% = periferia (raio máximo)
+        function getPointCoords(percentage, axisIndex) {
+            const invertedPct = 100 - percentage; // Inverter: 100% → 0, 0% → 100
+            const radius = (invertedPct / 100) * maxRadius;
+            const angle = angles[axisIndex];
+            return {
+                x: centerX + radius * Math.cos(angle),
+                y: centerY + radius * Math.sin(angle)
+            };
+        }
+        
+        function getColor(value) {
+            if (value >= 60) return 'var(--green)';
+            if (value >= 30) return 'var(--orange)';
+            return 'var(--red)';
+        }
+        
+        const dimensionInfo = [
+            { name: 'Capacidade', key: 'capacidade', desc: 'Folga do sistema face à procura' },
+            { name: 'Proteção Definitiva', key: 'protecao', desc: 'Peso de refugiado + subsidiária' },
+            { name: 'Eficácia', key: 'eficacia', desc: 'Taxa de sucesso dos pedidos' },
+            { name: 'Estabilidade', key: 'estabilidade', desc: 'Previsibilidade (baixa variação YoY)' },
+            { name: 'Conformidade CEAS', key: 'ceas', desc: 'Peso do estatuto de refugiado' }
+        ];
+        
+        function updateRadar(year) {
+            const indices = calcIndices(year);
+            
+            // Calcular pontos do polígono
+            const points = [
+                getPointCoords(indices.capacidade, 0),
+                getPointCoords(indices.protecao, 1),
+                getPointCoords(indices.eficacia, 2),
+                getPointCoords(indices.estabilidade, 3),
+                getPointCoords(indices.ceas, 4)
+            ];
+            
+            // Desenhar polígono
+            const polygon = document.getElementById('radarPolygon');
+            const pointsStr = points.map(p => `${p.x},${p.y}`).join(' ');
+            polygon.setAttribute('points', pointsStr);
+            
+            // Desenhar pontos
+            const colors = ['var(--red)', 'var(--green)', 'var(--blue)', 'var(--purple)', 'var(--cyan)'];
+            const values = [indices.capacidade, indices.protecao, indices.eficacia, indices.estabilidade, indices.ceas];
+            
+            const pointsContainer = document.getElementById('radarPoints');
+            let pointsHTML = '';
+            
+            points.forEach((p, i) => {
+                const color = getColor(values[i]);
+                pointsHTML += `
+                    <circle class="radar-point" cx="${p.x}" cy="${p.y}" r="16" 
+                        fill="${color}" stroke="rgba(0,0,0,0.5)" stroke-width="3"
+                        data-index="${i}" data-value="${values[i]}"
+                        style="filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));">
+                    </circle>`;
+            });
+            
+            pointsContainer.innerHTML = pointsHTML;
+            
+            // Adicionar event listeners para tooltips (mouse e touch)
+            document.querySelectorAll('.radar-point').forEach(point => {
+                point.addEventListener('mouseenter', showTooltip);
+                point.addEventListener('mouseleave', hideTooltip);
+                point.addEventListener('touchstart', handleTouch, { passive: true });
+            });
+            
+            // Atualizar ano
+            document.getElementById('radarYearDisplay').textContent = year;
+            
+            // Atualizar sumário
+            const setSum = (id, val) => {
+                const el = document.getElementById(id);
+                el.textContent = val.toFixed(1) + '%';
+                el.style.color = getColor(val);
+            };
+            
+            setSum('sumCapacidade', indices.capacidade);
+            setSum('sumProtecao', indices.protecao);
+            setSum('sumEficacia', indices.eficacia);
+            setSum('sumEstabilidade', indices.estabilidade);
+            setSum('sumCEAS', indices.ceas);
+            
+            // Atualizar alerta (mostrar apenas para anos problemáticos)
+            const alertEl = document.getElementById('dimensionAlert');
+            if (indices.protecao < 5 || indices.ceas < 5) {
+                alertEl.style.display = 'block';
+                alertEl.innerHTML = `<strong>⚠️ Alerta ${year}:</strong> Colapso da proteção definitiva (${indices.protecao.toFixed(1)}%) e conformidade CEAS (${indices.ceas.toFixed(1)}%) indicam mudança estrutural para regime de proteção provisória.`;
+            } else if (indices.capacidade < 20) {
+                alertEl.style.display = 'block';
+                alertEl.innerHTML = `<strong>⚠️ Alerta ${year}:</strong> Sistema sob pressão elevada. Capacidade a ${indices.capacidade.toFixed(1)}% indica possível saturação.`;
+            } else {
+                alertEl.style.display = 'none';
+            }
+            
+            // Atualizar botões timeline
+            document.querySelectorAll('.timeline-point').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.year === String(year)) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Guardar ano atual para tooltips
+            window.currentRadarYear = year;
+            window.currentIndices = indices;
+        }
+        
+        // Tooltip functions
+        function showTooltip(e) {
+            const idx = parseInt(e.target.dataset.index);
+            const value = parseFloat(e.target.dataset.value);
+            const info = dimensionInfo[idx];
+            const indices = window.currentIndices;
+            const year = window.currentRadarYear;
+            const raw = indices.raw;
+            
+            let detail = '';
+            switch(idx) {
+                case 0: // Capacidade
+                    detail = `Pedidos: ${raw.pedidos.toLocaleString('pt-PT')}<br>Pico histórico: ${maxPedidos.toLocaleString('pt-PT')}`;
+                    break;
+                case 1: // Proteção Definitiva
+                    detail = `Refugiado: ${raw.refugiado}<br>Subsidiária: ${raw.subsidiaria}<br>Total concessões: ${indices.totalConcessoes}`;
+                    break;
+                case 2: // Eficácia
+                    detail = `Concessões: ${indices.totalConcessoes}<br>Pedidos: ${raw.pedidos.toLocaleString('pt-PT')}`;
+                    break;
+                case 3: // Estabilidade
+                    if (year > 2017) {
+                        const prev = rawData[year - 1].pedidos;
+                        const variacao = ((raw.pedidos - prev) / prev * 100).toFixed(1);
+                        detail = `Variação YoY: ${variacao > 0 ? '+' : ''}${variacao}%<br>Pedidos ${year-1}: ${prev.toLocaleString('pt-PT')}`;
+                    } else {
+                        detail = 'Ano base (sem comparação)';
+                    }
+                    break;
+                case 4: // CEAS
+                    detail = `Estatuto refugiado: ${raw.refugiado}<br>Total concessões: ${indices.totalConcessoes}`;
+                    break;
+            }
+            
+            const tooltip = document.getElementById('radarTooltip');
+            tooltip.innerHTML = `
+                <div class="tooltip-title">${info.name}</div>
+                <div class="tooltip-value" style="color: ${getColor(value)}">${value.toFixed(1)}%</div>
+                <div class="tooltip-detail">${info.desc}<br><br>${detail}</div>
+            `;
+            
+            // Posicionar tooltip
+            const rect = e.target.getBoundingClientRect();
+            const container = document.querySelector('.radar-container').getBoundingClientRect();
+            
+            tooltip.style.left = (rect.left - container.left + 20) + 'px';
+            tooltip.style.top = (rect.top - container.top - 10) + 'px';
+            tooltip.classList.add('visible');
+        }
+        
+        function hideTooltip() {
+            document.getElementById('radarTooltip').classList.remove('visible');
+        }
+        
+        // Touch handler para ecrãs tácteis
+        let touchTimeout = null;
+        function handleTouch(e) {
+            showTooltip(e);
+            // Auto-hide após 3 segundos
+            if (touchTimeout) clearTimeout(touchTimeout);
+            touchTimeout = setTimeout(hideTooltip, 3000);
+        }
+        
+        // Fechar tooltip ao tocar fora
+        document.addEventListener('touchstart', function(e) {
+            if (!e.target.classList.contains('radar-point')) {
+                hideTooltip();
+            }
+        }, { passive: true });
+        
+        // Event listeners para timeline
+        document.querySelectorAll('.timeline-point').forEach(btn => {
+            btn.addEventListener('click', () => {
+                updateRadar(parseInt(btn.dataset.year));
+            });
+        });
+        
+        // Play animation
+        let isPlaying = false;
+        let playInterval = null;
+        const years = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+        let currentYearIndex = 0;
+        
+        document.getElementById('playBtn').addEventListener('click', function() {
+            if (isPlaying) {
+                clearInterval(playInterval);
+                isPlaying = false;
+                this.classList.remove('playing');
+                this.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+            } else {
+                isPlaying = true;
+                this.classList.add('playing');
+                this.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+                
+                currentYearIndex = 0;
+                updateRadar(years[currentYearIndex]);
+                
+                playInterval = setInterval(() => {
+                    currentYearIndex++;
+                    if (currentYearIndex >= years.length) {
+                        currentYearIndex = 0;
+                    }
+                    updateRadar(years[currentYearIndex]);
+                }, 1800);
+            }
+        });
+        
+        // Inicializar radar
+        updateRadar(2024);
+    </script>
+    <script>
+    // Fechar tooltip ao clicar fora
+    document.addEventListener('click', function(e) {
+        if (!e.target.classList.contains('kpi-info-btn')) {
+            document.querySelectorAll('.kpi-info-btn.active').forEach(btn => btn.classList.remove('active'));
+        }
+    });
+    </script>
+    <!-- Estilos da secção de atualização contínua -->
+    <style>
+        .ev-aviso { border-left: 3px solid var(--orange); }
+        .ev-aviso-titulo { color: var(--text-primary); font-weight: 600; margin: 0 0 .4rem; font-size: .95rem; }
+        .ev-aviso-texto { color: var(--text-secondary); font-size: .85rem; line-height: 1.6; margin: 0; }
+        .ev-aviso-texto code {
+            font-family: 'SF Mono', Monaco, monospace; font-size: .8rem;
+            background: var(--bg-highlight); padding: .1rem .35rem; border-radius: 4px; color: var(--cyan);
+        }
+        .ev-grafico-caixa { width: 100%; overflow: hidden; }
+        .ev-grafico-caixa svg { width: 100%; height: auto; display: block; }
+        .ev-legenda { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: .75rem; }
+        .ev-legenda-item { display: flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--text-secondary); }
+        .ev-legenda-marca { width: 14px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+        .ev-proveniencia {
+            margin: .9rem 0 0; padding-top: .75rem; border-top: 1px solid var(--border);
+            font-size: .72rem; color: var(--text-muted); line-height: 1.6;
+        }
+        .ev-tabela { width: 100%; border-collapse: collapse; font-size: .85rem; }
+        .ev-tabela th {
+            text-align: left; padding: .55rem .5rem; color: var(--text-muted);
+            font-weight: 600; font-size: .72rem; text-transform: uppercase;
+            letter-spacing: .04em; border-bottom: 1px solid var(--border);
+        }
+        .ev-tabela td { padding: .55rem .5rem; color: var(--text-primary); border-bottom: 1px solid var(--border); }
+        .ev-tabela td:last-child, .ev-tabela th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+        .ev-tabela tbody tr:last-child td { border-bottom: none; }
+        .ev-nota-comparacao { margin-top: 1.5rem; border-left: 3px solid var(--purple); }
+        .ev-nota-comparacao p { color: var(--text-secondary); font-size: .82rem; line-height: 1.7; margin: 0; }
+        .ev-nota-comparacao strong { color: var(--text-primary); }
+        @media (max-width: 768px) { .ev-legenda { gap: .8rem; } }
+    </style>
+
+    <script>
+    // =====================================================================
+    // Carregamento dos dados extraídos (data/*.json)
+    // Painel Imigração — SGGov · DSSD · UPE
+    //
+    // O painel continua a funcionar sem estes ficheiros: em caso de ausência
+    // ou erro, apenas a secção "Atualização Contínua" é substituída por um
+    // aviso. Nenhuma outra secção depende deste código.
+    // =====================================================================
+    (function () {
+        'use strict';
+
+        var PASTA = 'data/';
+        var COR = { azul: '#58a6ff', ciano: '#39c5cf', laranja: '#d29922', roxo: '#a371f7' };
+        var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+        // Livro de Estilo da SGGov: milhares separados por espaço (não por ponto),
+        // decimais por vírgula, percentagens coladas ao símbolo.
+        var ESPACO = '\u00A0';
+
+        function fmtNum(v) {
+            var s = String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ESPACO);
+            return (v < 0 ? '\u2212' : '') + s;
+        }
+
+        function num(v) { return (v === null || v === undefined) ? '—' : fmtNum(v); }
+
+        function rotularPeriodo(p) {
+            var m = /^(\d{4})-(\d{2})$/.exec(p);
+            if (m) { return MESES[parseInt(m[2], 10) - 1] + ' ' + m[1]; }
+            return p;
+        }
+
+        function dataCurta(iso) {
+            if (!iso) { return '—'; }
+            var d = new Date(iso);
+            if (isNaN(d)) { return iso; }
+            return d.toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' });
+        }
+
+        function carregar(ficheiro) {
+            return fetch(PASTA + ficheiro, { cache: 'no-store' }).then(function (r) {
+                if (!r.ok) { throw new Error(ficheiro + ': ' + r.status); }
+                return r.json();
+            });
+        }
+
+        // -----------------------------------------------------------------
+        // Gráfico de linhas em SVG, sem dependências externas
+        // -----------------------------------------------------------------
+        function desenharLinhas(svg, periodos, linhas) {
+            var NS = 'http://www.w3.org/2000/svg';
+            var vb = svg.getAttribute('viewBox').split(' ').map(Number);
+            var L = 62, R = 16, T = 18, B = 38;
+            var largura = vb[2] - L - R, altura = vb[3] - T - B;
+
+            while (svg.firstChild) { svg.removeChild(svg.firstChild); }
+            if (!periodos.length) { return; }
+
+            var todos = [];
+            linhas.forEach(function (l) {
+                l.valores.forEach(function (v) { if (typeof v === 'number') { todos.push(v); } });
+            });
+            if (!todos.length) { return; }
+
+            var maxV = Math.max.apply(null, todos);
+            var topo = maxV > 0 ? maxV * 1.12 : 1;
+
+            function px(i) { return L + (periodos.length === 1 ? largura / 2 : (i / (periodos.length - 1)) * largura); }
+            function py(v) { return T + altura - (v / topo) * altura; }
+
+            function cria(tag, atrib) {
+                var el = document.createElementNS(NS, tag);
+                Object.keys(atrib).forEach(function (k) { el.setAttribute(k, atrib[k]); });
+                return el;
+            }
+
+            // Grelha horizontal e escala vertical
+            for (var g = 0; g <= 4; g++) {
+                var y = T + (g / 4) * altura;
+                svg.appendChild(cria('line', {
+                    x1: L, y1: y, x2: L + largura, y2: y,
+                    stroke: 'rgba(240,246,252,0.08)', 'stroke-width': 1
+                }));
+                var etiqueta = cria('text', {
+                    x: L - 10, y: y + 4, 'text-anchor': 'end',
+                    fill: '#6e7681', 'font-size': 11, 'font-family': 'Inter, sans-serif'
+                });
+                etiqueta.textContent = fmtNum(topo * (1 - g / 4));
+                svg.appendChild(etiqueta);
+            }
+
+            // Escala horizontal
+            var passo = Math.max(1, Math.ceil(periodos.length / 8));
+            periodos.forEach(function (p, i) {
+                if (i % passo !== 0 && i !== periodos.length - 1) { return; }
+                var t = cria('text', {
+                    x: px(i), y: T + altura + 24, 'text-anchor': 'middle',
+                    fill: '#6e7681', 'font-size': 11, 'font-family': 'Inter, sans-serif'
+                });
+                t.textContent = rotularPeriodo(p);
+                svg.appendChild(t);
+            });
+
+            // Séries
+            linhas.forEach(function (linha) {
+                var pontos = [];
+                linha.valores.forEach(function (v, i) {
+                    if (typeof v === 'number') { pontos.push([px(i), py(v), v, periodos[i]]); }
+                });
+                if (!pontos.length) { return; }
+
+                if (linha.area) {
+                    var d = 'M' + pontos[0][0] + ',' + (T + altura) +
+                            pontos.map(function (p) { return ' L' + p[0] + ',' + p[1]; }).join('') +
+                            ' L' + pontos[pontos.length - 1][0] + ',' + (T + altura) + ' Z';
+                    svg.appendChild(cria('path', { d: d, fill: linha.cor, 'fill-opacity': 0.10, stroke: 'none' }));
+                }
+
+                svg.appendChild(cria('polyline', {
+                    points: pontos.map(function (p) { return p[0] + ',' + p[1]; }).join(' '),
+                    fill: 'none', stroke: linha.cor, 'stroke-width': 2.5,
+                    'stroke-linejoin': 'round', 'stroke-linecap': 'round'
+                }));
+
+                pontos.forEach(function (p) {
+                    var c = cria('circle', { cx: p[0], cy: p[1], r: 3.5, fill: '#161b22', stroke: linha.cor, 'stroke-width': 2 });
+                    var titulo = document.createElementNS(NS, 'title');
+                    titulo.textContent = linha.rotulo + ' · ' + rotularPeriodo(p[3]) + ': ' + fmtNum(p[2]);
+                    c.appendChild(titulo);
+                    svg.appendChild(c);
+                });
+            });
+        }
+
+        function legenda(destino, linhas) {
+            destino.innerHTML = linhas.map(function (l) {
+                return '<span class="ev-legenda-item">' +
+                       '<span class="ev-legenda-marca" style="background:' + l.cor + '"></span>' +
+                       l.rotulo + '</span>';
+            }).join('');
+        }
+
+        function proveniencia(meta) {
+            return 'Fonte: Eurostat, conjunto <code>' + meta.dataset + '</code>. ' +
+                   'Atualização da fonte: ' + dataCurta(meta.atualizacao_fonte) + '. ' +
+                   'Extração automática: ' + dataCurta(meta.extraido_em) + '. ' +
+                   'Período coberto: ' + rotularPeriodo(meta.periodo_inicial) + ' a ' +
+                   rotularPeriodo(meta.periodo_final) + '.';
+        }
+
+        function variacao(el, atual, anterior, sufixo) {
+            if (typeof atual !== 'number' || typeof anterior !== 'number' || anterior === 0) {
+                el.textContent = 'sem base de comparação';
+                el.className = 'kpi-change neutral';
+                return;
+            }
+            var p = ((atual - anterior) / anterior) * 100;
+            var sinal = p > 0 ? '+' : '';
+            el.textContent = sinal + p.toFixed(1).replace('.', ',') + '% ' + sufixo;
+            el.className = 'kpi-change ' + (p > 0 ? 'up' : (p < 0 ? 'down' : 'neutral'));
+        }
+
+        function ultimo(serie) {
+            for (var i = serie.valores.length - 1; i >= 0; i--) {
+                if (typeof serie.valores[i] === 'number') {
+                    return { valor: serie.valores[i], periodo: serie.periodos[i], indice: i };
+                }
+            }
+            return null;
+        }
+
+        function soma(valores) {
+            return valores.reduce(function (a, b) { return a + (typeof b === 'number' ? b : 0); }, 0);
+        }
+
+        // -----------------------------------------------------------------
+        // Montagem
+        // -----------------------------------------------------------------
+        function montar() {
+            var badge = document.getElementById('ev-badge-estado');
+            var aviso = document.getElementById('ev-aviso');
+            var conteudo = document.getElementById('ev-conteudo');
+
+            function falhar() {
+                badge.textContent = 'SEM DADOS';
+                badge.style.background = 'var(--orange-muted)';
+                badge.style.color = 'var(--orange)';
+                aviso.hidden = false;
+                conteudo.hidden = true;
+            }
+
+            Promise.all([
+                carregar('asilo_pedidos_mensal.json'),
+                carregar('asilo_pendentes_mensal.json'),
+                carregar('asilo_decisoes_anual.json'),
+                carregar('_controlo.json')
+            ]).then(function (r) {
+                var pedidos = r[0], pendentes = r[1], decisoes = r[2], controlo = r[3];
+
+                aviso.hidden = true;
+                conteudo.hidden = false;
+                badge.textContent = 'ATUALIZAÇÃO AUTOMÁTICA';
+                badge.style.background = 'var(--green-muted)';
+                badge.style.color = 'var(--green)';
+
+                // --- Série mensal de pedidos ---
+                var total = pedidos.series.ASY_APP || pedidos.series.total;
+                var primeira = pedidos.series.NASY_APP;
+                var linhas = [{ rotulo: 'Total de pedidos', valores: total.valores, cor: COR.azul, area: true }];
+                if (primeira) {
+                    linhas.push({ rotulo: 'Primeiros pedidos', valores: primeira.valores, cor: COR.ciano });
+                }
+                legenda(document.getElementById('ev-legenda-mensal'), linhas);
+                desenharLinhas(document.getElementById('ev-grafico-mensal'), total.periodos, linhas);
+                document.getElementById('ev-prov-mensal').innerHTML = proveniencia(pedidos.meta);
+
+                var u = ultimo(total);
+                if (u) {
+                    document.getElementById('ev-kpi-pedidos').textContent = num(u.valor);
+                    document.getElementById('ev-kpi-pedidos-ctx').textContent = rotularPeriodo(u.periodo);
+                    variacao(document.getElementById('ev-kpi-pedidos-var'),
+                             u.valor, total.valores[u.indice - 12], 'face ao mês homólogo');
+
+                    var doze = total.valores.slice(Math.max(0, u.indice - 11), u.indice + 1);
+                    var dozeAnt = total.valores.slice(Math.max(0, u.indice - 23), Math.max(0, u.indice - 11));
+                    document.getElementById('ev-kpi-ano').textContent = num(soma(doze));
+                    document.getElementById('ev-kpi-ano-ctx').textContent =
+                        '12 meses até ' + rotularPeriodo(u.periodo);
+                    variacao(document.getElementById('ev-kpi-ano-var'),
+                             soma(doze), dozeAnt.length === 12 ? soma(dozeAnt) : null, 'face aos 12 meses anteriores');
+                }
+
+                // --- Pendentes ---
+                var sp = pendentes.series.total || pendentes.series[Object.keys(pendentes.series)[0]];
+                desenharLinhas(document.getElementById('ev-grafico-pendentes'), sp.periodos,
+                    [{ rotulo: 'Pendentes', valores: sp.valores, cor: COR.laranja, area: true }]);
+                document.getElementById('ev-prov-pendentes').innerHTML = proveniencia(pendentes.meta);
+
+                var up = ultimo(sp);
+                if (up) {
+                    document.getElementById('ev-kpi-pendentes').textContent = num(up.valor);
+                    document.getElementById('ev-kpi-pendentes-ctx').textContent = rotularPeriodo(up.periodo);
+                    variacao(document.getElementById('ev-kpi-pendentes-var'),
+                             up.valor, sp.valores[up.indice - 12], 'face ao mês homólogo');
+                }
+
+                // --- Decisões ---
+                var corpo = document.querySelector('#ev-tabela-decisoes tbody');
+                corpo.innerHTML = '';
+                Object.keys(decisoes.series).forEach(function (codigo) {
+                    var s = decisoes.series[codigo];
+                    var ud = ultimo(s);
+                    if (!ud) { return; }
+                    var tr = document.createElement('tr');
+                    tr.innerHTML = '<td>' + (s.rotulo || codigo) + '</td><td>' + ud.periodo +
+                                   '</td><td>' + num(ud.valor) + '</td>';
+                    corpo.appendChild(tr);
+                });
+                document.getElementById('ev-prov-decisoes').innerHTML = proveniencia(decisoes.meta);
+
+                // --- Rodapé ---
+                var rodape = document.getElementById('rodape-extracao');
+                if (rodape) {
+                    rodape.textContent = dataCurta(controlo.extraido_em) +
+                        ' · ' + controlo.conjuntos.length + ' conjuntos Eurostat' +
+                        (controlo.falhas && controlo.falhas.length ? ' · ' + controlo.falhas.length + ' com falha' : '');
+                }
+            }).catch(function (erro) {
+                if (window.console) { console.warn('Dados não carregados:', erro); }
+                falhar();
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', montar);
+        } else {
+            montar();
+        }
+    })();
+    </script>
+    <!-- Estilos e carregamento da monitorização de notícias -->
+    <style>
+        .nt-aviso { border-left: 3px solid var(--orange); }
+        .nt-filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+        .nt-filtro {
+            background: var(--bg-highlight); border: 1px solid var(--border); color: var(--text-secondary);
+            border-radius: 999px; padding: .3rem .8rem; font-size: .75rem; cursor: pointer;
+            font-family: inherit; transition: all .15s ease;
+        }
+        .nt-filtro:hover { color: var(--text-primary); border-color: var(--text-muted); }
+        .nt-filtro[aria-pressed="true"] { background: var(--orange-muted); color: var(--orange); border-color: var(--orange); }
+        .nt-lista { list-style: none; margin: 0; padding: 0; }
+        .nt-item { border-bottom: 1px solid var(--border); }
+        .nt-item:last-child { border-bottom: none; }
+        .nt-ligacao {
+            display: block; padding: .85rem .25rem; text-decoration: none;
+            color: var(--text-primary); transition: background .15s ease; border-radius: 6px;
+        }
+        .nt-ligacao:hover { background: var(--bg-card-hover); }
+        .nt-titulo { font-size: .9rem; line-height: 1.5; margin: 0 0 .35rem; font-weight: 500; }
+        .nt-meta { font-size: .72rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+        .nt-fonte { color: var(--cyan); }
+        .nt-tema {
+            background: var(--bg-highlight); border-radius: 4px; padding: .1rem .4rem;
+            font-size: .68rem; color: var(--text-secondary);
+        }
+        .nt-vazio { color: var(--text-muted); font-size: .85rem; padding: 1rem .25rem; }
+    </style>
+
+    <script>
+    // =====================================================================
+    // Monitorização de notícias — lê data/noticias.json
+    // Painel Imigração · Secretaria-Geral do Governo
+    //
+    // O ficheiro contém apenas título, fonte, data e hiperligação. O painel
+    // não reproduz o texto das notícias: cada título remete para o sítio de
+    // origem.
+    // =====================================================================
+    (function () {
+        'use strict';
+
+        var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+                     'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+        function dataExtenso(iso) {
+            if (!iso) { return 'sem data'; }
+            var d = new Date(iso);
+            if (isNaN(d)) { return 'sem data'; }
+            return d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear();
+        }
+
+        function escapar(s) {
+            return String(s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function montar() {
+            var aviso = document.getElementById('nt-aviso');
+            var cartao = document.getElementById('nt-cartao');
+            if (!aviso || !cartao) { return; }
+
+            fetch('data/noticias.json', { cache: 'no-store' }).then(function (r) {
+                if (!r.ok) { throw new Error('noticias.json: ' + r.status); }
+                return r.json();
+            }).then(function (dados) {
+                var noticias = dados.noticias || [];
+                if (!noticias.length) { throw new Error('sem notícias'); }
+
+                aviso.hidden = true;
+                cartao.hidden = false;
+
+                var contagem = document.getElementById('nt-contagem');
+                contagem.textContent = noticias.length + ' títulos · ' +
+                    dados.meta.janela_dias + ' dias';
+
+                // Filtros por tema
+                var temas = [];
+                noticias.forEach(function (n) {
+                    if (n.tema && temas.indexOf(n.tema) === -1) { temas.push(n.tema); }
+                });
+
+                var filtros = document.getElementById('nt-filtros');
+                var lista = document.getElementById('nt-lista');
+                var ativo = null;
+
+                function desenhar() {
+                    var visiveis = ativo ? noticias.filter(function (n) { return n.tema === ativo; }) : noticias;
+                    if (!visiveis.length) {
+                        lista.innerHTML = '<li class="nt-vazio">Sem títulos para este tema.</li>';
+                        return;
+                    }
+                    lista.innerHTML = visiveis.map(function (n) {
+                        var meta = [];
+                        if (n.fonte) { meta.push('<span class="nt-fonte">' + escapar(n.fonte) + '</span>'); }
+                        meta.push('<span>' + dataExtenso(n.publicado) + '</span>');
+                        if (n.tema) { meta.push('<span class="nt-tema">' + escapar(n.tema) + '</span>'); }
+                        return '<li class="nt-item">' +
+                               '<a class="nt-ligacao" href="' + escapar(n.ligacao) + '" target="_blank" rel="noopener noreferrer">' +
+                               '<p class="nt-titulo">' + escapar(n.titulo) + '</p>' +
+                               '<div class="nt-meta">' + meta.join('<span>·</span>') + '</div>' +
+                               '</a></li>';
+                    }).join('');
+                }
+
+                function botao(rotulo, valor) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'nt-filtro';
+                    b.textContent = rotulo;
+                    b.setAttribute('aria-pressed', valor === ativo ? 'true' : 'false');
+                    b.addEventListener('click', function () {
+                        ativo = (ativo === valor) ? null : valor;
+                        Array.prototype.forEach.call(filtros.children, function (o) {
+                            o.setAttribute('aria-pressed', o.dataset.valor === (ativo || '') ? 'true' : 'false');
+                        });
+                        desenhar();
+                    });
+                    b.dataset.valor = valor || '';
+                    return b;
+                }
+
+                filtros.innerHTML = '';
+                filtros.appendChild(botao('Todos', null));
+                temas.forEach(function (t) { filtros.appendChild(botao(t, t)); });
+                filtros.firstChild.setAttribute('aria-pressed', 'true');
+
+                desenhar();
+
+                var falhadas = (dados.meta.fontes || []).filter(function (f) { return f.estado !== 'ok'; });
+                document.getElementById('nt-proveniencia').textContent =
+                    'Recolha automática de ' + (dados.meta.fontes || []).length + ' fontes em formato RSS, a ' +
+                    dataExtenso(dados.meta.extraido_em) + '. Janela de ' + dados.meta.janela_dias +
+                    ' dias. Guardam-se apenas título, fonte, data e hiperligação.' +
+                    (falhadas.length ? ' Fontes sem resposta nesta recolha: ' + falhadas.length + '.' : '');
+            }).catch(function (erro) {
+                if (window.console) { console.warn('Notícias não carregadas:', erro); }
+                aviso.hidden = false;
+                cartao.hidden = true;
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', montar);
+        } else {
+            montar();
+        }
+    })();
+    </script>
+</body>
+</html>
